@@ -2,9 +2,9 @@ import { Assignment, ExamCategory, Student, AIGameData } from '../types';
 import { INITIAL_STUDENTS } from './students';
 import { ALL_EXAM_SLOS } from './examSlos';
 
-export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v85';
-export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v85';
-export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v85';
+export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v86';
+export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v86';
+export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v86';
 
 export function generateInitialAssignments(): Assignment[] {
   const assignments: Assignment[] = [];
@@ -116,6 +116,10 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/3c5a1dc0-d574-4c8a-82e3-76965107f4a9';
           notebookNotes = 'Identify and describe the structural components of a long bone (diaphysis, epiphyses, metaphyses, articular cartilage, periosteum, endosteum, medullary cavity).';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/fba34b5a-f52a-45e5-870e-0b719761ec10';
+          notebookNotes = 'Describe the anatomy of a multipolar neuron (cell body/soma, dendrites, axon, axon hillock, initial segment, synaptic end bulbs).';
         }
       } else if (student.id === 'XXX5782') { // Daniela Araceli C. (Section 1101)
         if (exam === 'LE1') {
@@ -302,6 +306,10 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/2f9db039-6be5-47ed-af7c-1a700bb3323c';
           notebookNotes = 'Explain the sequential steps involved in bone fracture repair (hematoma, fibrocartilaginous callus, bony callus, bone remodeling).';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/8d8c6c32-0e06-44f6-8683-f66119b2b4b2';
+          notebookNotes = 'Explain the ionic basis and phases of an action potential (depolarization, repolarization, hyperpolarization, absolute and relative refractory periods).';
         }
       } else if (student.id === 'XXX9119') { // Dana Yvette D. (Section 1501)
         if (exam === 'LE2') {
@@ -552,6 +560,10 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/6183753c-d0cc-4be1-b132-c081deac4502';
           notebookNotes = 'Explain the roles of parathyroid hormone (PTH), calcitriol, and calcitonin in plasma calcium regulation and bone remodeling.';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/6e0a9e93-5f9e-4a1d-bfb7-c59ebf6c00d0';
+          notebookNotes = 'Compare and contrast graded potentials and action potentials in amplitude, duration, propagation, and channels involved.';
         }
       } else if (student.id === 'XXX6820') { // Quincy Jerrod G. (Section 1501)
         if (exam === 'LE1') {
@@ -616,6 +628,10 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/f14bc456-66ba-4cc9-9612-09dd93142fa3';
           notebookNotes = 'Identify major bones and anatomical landmarks of the axial skeleton (skull, vertebral column, thoracic cage).';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/3d3b1e79-a669-443a-91d8-b7266f35b5c6';
+          notebookNotes = 'Explain how chemical synaptic transmission occurs from presynaptic action potential to neurotransmitter release and postsynaptic response.';
         }
       } else if (student.id === 'XXX1930') { // Ashlie Nancie G. (Section 1101)
         if (exam === 'LE1') {
@@ -756,6 +772,10 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/141719a3-41f6-4dda-aa88-8433706a6c48';
           notebookNotes = 'Describe the somatic receptors associated with touch, pressure, vibration, temperature, pain, and proprioception.';
+        } else if (exam === 'Final') {
+          status = 'submitted';
+          gameUrl = 'https://aistudio.google.com/apps/aaf819ff-bcc8-4bc6-840d-fbcb43daa183?showAssistant=true&showPreview=true&fullscreenApplet=true';
+          gameTitle = 'Code of Life: The Protein Synthesis Engine';
         }
       } else if (student.id === 'XXX8219') { // Ana Daniela L. (Section 1101)
         if (exam === 'LE1') {
@@ -806,6 +826,10 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/b2a1ccc5-4f7b-4e04-a598-161a701e4cd7';
           notebookNotes = 'Describe the arrangement and molecular composition of a sarcomere: actin, myosin, troponin, tropomyosin, Z-discs, I-bands, A-bands, H-zones, M-lines.';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/bcf80661-14a6-46bc-8ddb-36e9813d9b07';
+          notebookNotes = 'Compare sympathetic and parasympathetic neurotransmitters (acetylcholine, norepinephrine) and their adrenergic and cholinergic receptor types on visceral effectors.';
         }
       } else if (student.id === 'XXX6428') { // Angel Kamsi O. (Section 1101)
         if (exam === 'LE1') {
@@ -820,6 +844,10 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/07e9bdef-24ba-449a-ae46-8749b5288930?authuser=3';
           notebookNotes = 'Compare and contrast the structure, location, histology, and control of skeletal, cardiac, and smooth muscle tissue.';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/b08e4771-b588-4ab6-b11f-d80ea1b64900';
+          notebookNotes = 'Identify the 12 pairs of cranial nerves by Roman numeral and name, classifying their functional fiber types (sensory, motor, mixed) and major actions.';
         }
       } else if (student.id === 'XXX5965') { // Shelby Gemese H. (Section 1101)
         if (exam === 'LE1') {
@@ -834,6 +862,10 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/6e1c5474-0ee2-4aee-8982-975bdaa475ee';
           notebookNotes = 'Explain the relationship between the anatomical and functional classifications of joints.';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/26de7b91-4fc6-45cc-b897-0d5964a5df3d';
+          notebookNotes = 'Discuss the formation, circulation, and functions of cerebrospinal fluid (CSF) through the ventricular system and subarachnoid space.';
         }
       } else if (student.id === 'XXX2484') { // Gabrielle Nicole R. (Section 1101)
         if (exam === 'LE1') {
@@ -1808,6 +1840,57 @@ export function generateInitialAIGames(): AIGameData[] {
           ],
           correctIndex: 0,
           explanation: 'When threshold voltage (~ -55 mV) is reached at the axon hillock/initial segment, voltage-gated Na+ channels rapidly open, allowing Na+ influx to drive the membrane potential toward +30 mV.',
+        },
+      ],
+    },
+    {
+      id: 'game-katherine-t',
+      studentId: 'XXX7808',
+      studentName: 'Katherine Stephanie T.',
+      studentSection: '1101',
+      sloText: 'Define the genetic code, transcription, and translation, detailing how genetic information directs protein synthesis.',
+      hapsCode: 'AP-19-C-14-01',
+      hapsNominal: 'Genetic code, transcription & translation',
+      gameTitle: 'Code of Life: The Protein Synthesis Engine',
+      gameType: 'clinical-scenario',
+      aiStudioUrl: 'https://aistudio.google.com/apps/aaf819ff-bcc8-4bc6-840d-fbcb43daa183?showAssistant=true&showPreview=true&fullscreenApplet=true',
+      geminiPrompt: 'Code of Life: The Protein Synthesis Engine — Interactive molecular biology simulator guiding students through DNA transcription, mRNA processing, codon-anticodon pairing, and ribosomal translation into functional polypeptide chains.',
+      status: 'submitted',
+      extraCreditScore: 100,
+      submittedAt: '2026-11-28',
+      questions: [
+        {
+          question: 'During transcription in the cell nucleus, which enzyme synthesizes a complementary mRNA strand from the DNA template strand?',
+          options: [
+            'RNA polymerase',
+            'DNA ligase',
+            'Ribosomal peptidyl transferase',
+            'Helicase',
+          ],
+          correctIndex: 0,
+          explanation: 'RNA polymerase unwinds the DNA double helix at the promoter region and polymerizes ribonucleotides complementary to the DNA template strand to form mRNA.',
+        },
+        {
+          question: 'Which RNA molecule carries specific amino acids to the ribosome and pairs its anticodon with the complementary mRNA codon during translation?',
+          options: [
+            'Transfer RNA (tRNA)',
+            'Messenger RNA (mRNA)',
+            'Ribosomal RNA (rRNA)',
+            'Small nuclear RNA (snRNA)',
+          ],
+          correctIndex: 0,
+          explanation: 'Transfer RNA (tRNA) acts as the molecular adaptor, matching its three-base anticodon with the mRNA codon at the ribosome while delivering the corresponding amino acid to the growing polypeptide.',
+        },
+        {
+          question: 'What is the universal start codon on mRNA that initiates translation and codes for the amino acid methionine?',
+          options: [
+            'AUG',
+            'UAA',
+            'UAG',
+            'UGA',
+          ],
+          correctIndex: 0,
+          explanation: 'AUG serves as the start codon signaling the ribosome to begin polypeptide synthesis with methionine, whereas UAA, UAG, and UGA are stop codons that terminate translation.',
         },
       ],
     },
