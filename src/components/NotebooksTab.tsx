@@ -64,7 +64,7 @@ export const NotebooksTab: React.FC<NotebooksTabProps> = ({
     return examAssignments.filter(
       (a) =>
         a.studentName.toLowerCase().includes(q) ||
-        a.studentId.includes(q) ||
+        a.studentId.toLowerCase().includes(q) ||
         a.sloText.toLowerCase().includes(q) ||
         a.hapsCode.toLowerCase().includes(q)
     );

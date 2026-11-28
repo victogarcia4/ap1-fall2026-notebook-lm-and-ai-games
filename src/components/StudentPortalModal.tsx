@@ -62,7 +62,7 @@ export const StudentPortalModal: React.FC<StudentPortalModalProps> = ({
   const filteredStudents = students.filter(
     (s) =>
       s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      s.id.includes(searchQuery)
+      s.id.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
@@ -84,7 +84,7 @@ export const StudentPortalModal: React.FC<StudentPortalModalProps> = ({
           </div>
           <div>
             <h2 className="text-lg font-display font-bold text-ink">Student Personal SLO Dashboard</h2>
-            <p className="text-xs text-muted font-mono">Search by your 7-digit ID or Name to view all 5 assigned outcomes</p>
+            <p className="text-xs text-muted font-mono">Search by your masked ID (XXX1234), last 4 digits, or Name to view all 5 assigned outcomes</p>
           </div>
         </div>
 
@@ -95,7 +95,7 @@ export const StudentPortalModal: React.FC<StudentPortalModalProps> = ({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Type your Student ID (e.g. 7890863) or Name..."
+            placeholder="Type your Student ID (e.g. XXX1234), last 4 digits, or Name..."
             className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-paper-2 border border-line text-sm text-ink placeholder-muted focus:outline-none focus:border-ink font-sans"
             autoFocus
           />

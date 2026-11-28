@@ -101,7 +101,7 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
       // Search query (Student Name, Student ID, SLO text, HAPS Code, Nominal)
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
-        const matchesStudent = item.studentName.toLowerCase().includes(q) || item.studentId.includes(q);
+        const matchesStudent = item.studentName.toLowerCase().includes(q) || item.studentId.toLowerCase().includes(q);
         const matchesSlo = item.sloText.toLowerCase().includes(q) || item.hapsCode.toLowerCase().includes(q) || item.hapsNominal.toLowerCase().includes(q);
         if (!matchesStudent && !matchesSlo) return false;
       }
@@ -338,7 +338,7 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by Student Name, 7-digit ID, SLO description, or HAPS standard..."
+              placeholder="Search by Student Name, Masked ID (XXX1234), SLO description, or HAPS standard..."
               className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-paper-2 border border-line text-sm text-ink placeholder-muted focus:outline-none focus:border-ink font-sans"
             />
             <Search className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
