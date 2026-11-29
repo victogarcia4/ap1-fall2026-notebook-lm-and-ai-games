@@ -2,9 +2,9 @@ import { Assignment, ExamCategory, Student, AIGameData } from '../types';
 import { INITIAL_STUDENTS } from './students';
 import { ALL_EXAM_SLOS } from './examSlos';
 
-export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v86';
-export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v86';
-export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v86';
+export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v88';
+export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v88';
+export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v88';
 
 export function generateInitialAssignments(): Assignment[] {
   const assignments: Assignment[] = [];
@@ -450,6 +450,10 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/6f64e359-bd56-4869-bdcf-493c68c409b3';
           notebookNotes = 'Describe the general functions (sensory, integrative, motor) and structural/functional divisions of the nervous system (CNS, PNS, SNS, ANS, ENS).';
+        } else if (exam === 'Final') {
+          status = 'submitted';
+          gameUrl = 'https://aistudio.google.com/apps/6e9334d9-760a-4662-8bf4-811dd7cad3dc?fullscreenApplet=true&showAssistant=true&showPreview=true';
+          gameTitle = 'Guide One Red Blood Cell Through Both Circuits of the Human Heart';
         }
       } else if (student.id === 'XXX9701') { // Leslie Ann B. (Section 1501)
         if (exam === 'LE1') {
@@ -614,6 +618,10 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/180555d3-a619-4fec-8bbc-92879726e987';
           notebookNotes = 'Predict the pathophysiological changes and consequences of joint disorders such as osteoarthritis and rheumatoid arthritis.';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/202effd3-58c8-47e5-a4e1-a7f8893339d3';
+          notebookNotes = 'Describe the cross-sectional anatomy of the spinal cord (anterior/posterior/lateral horns, funiculi, central canal) and its major ascending and descending tracts.';
         }
       } else if (student.id === 'XXX0234') { // Regina F. (Section 1101)
         if (exam === 'LE1') {
@@ -664,6 +672,10 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/eebfd954-731a-4804-8ccd-1685a9a6e1bc';
           notebookNotes = 'Identify the microscopic structure of compact bone (osteons, concentric lamellae, central canal, canaliculi, lacunae) and spongy bone (trabeculae).';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/ca84aee4-a41f-4b35-8c82-17c47f88c66f';
+          notebookNotes = 'Compare and contrast neuroglial cells in the CNS (astrocytes, oligodendrocytes, microglia, ependymal cells) and PNS (Schwann cells, satellite cells).';
         } else if (exam === 'Final') {
           status = 'submitted';
           gameUrl = 'https://aistudio.google.com/apps/6a29bb9e-50d9-4e28-bd83-5ee1b22881ae?fullscreenApplet=true';
@@ -930,6 +942,10 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/c629c396-e233-44ac-b1a1-28eabe905610';
           notebookNotes = 'Explain the roles of parathyroid hormone (PTH), calcitriol, and calcitonin in plasma calcium regulation and bone remodeling.';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/2fb3279a-1ea7-4c4b-bc1d-d4582e7b0b37';
+          notebookNotes = 'Compare and contrast graded potentials and action potentials in amplitude, duration, propagation, and channels involved.';
         } else if (exam === 'Final') {
           status = 'submitted';
           gameUrl = 'https://skeletal-muscle-contraction-game.ai.studio/';
@@ -1891,6 +1907,57 @@ export function generateInitialAIGames(): AIGameData[] {
           ],
           correctIndex: 0,
           explanation: 'AUG serves as the start codon signaling the ribosome to begin polypeptide synthesis with methionine, whereas UAA, UAG, and UGA are stop codons that terminate translation.',
+        },
+      ],
+    },
+    {
+      id: 'game-dayami-a',
+      studentId: 'XXX9456',
+      studentName: 'Dayami A.',
+      studentSection: '1201',
+      sloText: 'Synthesize the fundamental homeostatic mechanisms that unify all organ systems in Human Anatomy & Physiology I.',
+      hapsCode: 'AP-19-A-07-01',
+      hapsNominal: 'Pulmonary & systemic cardiovascular circuits',
+      gameTitle: 'Guide One Red Blood Cell Through Both Circuits of the Human Heart',
+      gameType: 'clinical-scenario',
+      aiStudioUrl: 'https://aistudio.google.com/apps/6e9334d9-760a-4662-8bf4-811dd7cad3dc?fullscreenApplet=true&showAssistant=true&showPreview=true',
+      geminiPrompt: 'Guide One Red Blood Cell Through Both Circuits of the Human Heart — Interactive cardiovascular pathway simulator navigating a single erythrocyte through the pulmonary and systemic circuits, heart chambers, valves, and gas-exchange capillary beds.',
+      status: 'submitted',
+      extraCreditScore: 100,
+      submittedAt: '2026-11-28',
+      questions: [
+        {
+          question: 'When a deoxygenated red blood cell leaves the right atrium en route to the right ventricle, which heart valve must it pass through?',
+          options: [
+            'Tricuspid (right atrioventricular) valve',
+            'Bicuspid (mitral) valve',
+            'Pulmonary semilunar valve',
+            'Aortic semilunar valve',
+          ],
+          correctIndex: 0,
+          explanation: 'Blood flows from the right atrium into the right ventricle through the tricuspid (right AV) valve, preventing backflow during ventricular systole.',
+        },
+        {
+          question: 'After picking up oxygen in the pulmonary capillaries of the lungs, through which vessels does the oxygenated red blood cell return to the left atrium?',
+          options: [
+            'Pulmonary veins',
+            'Pulmonary arteries',
+            'Superior and inferior vena cavae',
+            'Coronary sinus',
+          ],
+          correctIndex: 0,
+          explanation: 'Four pulmonary veins carry oxygen-rich blood from the lungs directly into the left atrium to begin the systemic circuit.',
+        },
+        {
+          question: 'Which heart chamber generates the highest systolic pressure to propel an oxygenated red blood cell through the aortic semilunar valve into the systemic circuit?',
+          options: [
+            'Left ventricle',
+            'Right ventricle',
+            'Left atrium',
+            'Right atrium',
+          ],
+          correctIndex: 0,
+          explanation: 'The thick muscular wall of the left ventricle produces high pressure to pump oxygenated blood through the aorta to all systemic body tissues.',
         },
       ],
     },
