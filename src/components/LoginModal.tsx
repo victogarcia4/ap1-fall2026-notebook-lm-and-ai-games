@@ -27,7 +27,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
       onSuccess();
       onClose();
     } else {
-      setError('Incorrect password. Access is restricted to Dr. Victor Garcia M.');
+      setError('Incorrect password. Access is restricted to BIOL 2401 Dr. G.');
     }
   };
 
@@ -48,7 +48,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           <DrGarciaAvatar size="md" />
           <div>
             <h2 className="text-xl font-display font-bold text-ink">Owner Authentication</h2>
-            <p className="text-xs text-muted font-mono">Dr. Victor Garcia M — Full Administrative Rights</p>
+            <p className="text-xs text-muted font-mono">BIOL 2401 Dr. G. — Full Administrative Rights</p>
           </div>
         </div>
 

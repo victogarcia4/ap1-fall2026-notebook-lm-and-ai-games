@@ -19,7 +19,9 @@ import {
   Shield, 
   Layers, 
   ChevronDown, 
-  UserCheck 
+  UserCheck,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 import { Assignment, ExamCategory, Student, SLOItem } from '../types';
 import { ALL_EXAM_SLOS, getExamFullName, getSloChapter } from '../data/examSlos';
@@ -57,6 +59,7 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
   // State for "Identify SLO / Reverse Lookup" feature (from BIOL-1408 repo concept)
   const [identifyQuery, setIdentifyQuery] = useState<string>('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [showPendingSlos, setShowPendingSlos] = useState<boolean>(false);
 
   // Modal states for Owner actions
   const [editingAssignment, setEditingAssignment] = useState<Assignment | null>(null);
@@ -75,23 +78,33 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
     setTimeout(() => setCopiedId(null), 2000);
   };
 
+  // Hide SLOs without an uploaded NotebookLM outcome or AI Game until data is uploaded
+  const visibleAssignments = useMemo(() => {
+    if (isOwner && showPendingSlos) return assignments;
+    return assignments.filter((a) => Boolean(a.notebookUrl?.trim() || a.gameUrl?.trim()));
+  }, [assignments, isOwner, showPendingSlos]);
+
+  const hiddenPendingCount = useMemo(() => {
+    return assignments.filter((a) => !a.notebookUrl?.trim() && !a.gameUrl?.trim()).length;
+  }, [assignments]);
+
   // Reverse SLO Identifier matches
   const identifiedResults = useMemo(() => {
     if (!identifyQuery.trim()) return [];
     const q = identifyQuery.toLowerCase();
     
-    // Search within all assignments
-    return assignments.filter(
+    // Search within visible assignments only
+    return visibleAssignments.filter(
       (a) =>
         a.sloText.toLowerCase().includes(q) ||
         a.hapsCode.toLowerCase().includes(q) ||
         a.hapsNominal.toLowerCase().includes(q)
     );
-  }, [identifyQuery, assignments]);
+  }, [identifyQuery, visibleAssignments]);
 
   // Main Filtered Assignments
   const filteredAssignments = useMemo(() => {
-    return assignments.filter((item) => {
+    return visibleAssignments.filter((item) => {
       // Exam filter
       if (selectedExam !== 'ALL' && item.exam !== selectedExam) return false;
       // Section filter
@@ -107,11 +120,15 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
       }
       return true;
     });
-  }, [assignments, selectedExam, selectedSection, selectedStatus, searchQuery]);
+  }, [visibleAssignments, selectedExam, selectedSection, selectedStatus, searchQuery]);
 
   // Statistics
-  const totalCount = assignments.length;
-  const submittedCount = assignments.filter((a) => a.status === 'submitted' || a.status === 'reviewed').length;
+  const totalCount = visibleAssignments.length;
+  const activeStudentCount = useMemo(
+    () => new Set(visibleAssignments.map((a) => a.studentId)).size,
+    [visibleAssignments]
+  );
+  const submittedCount = visibleAssignments.filter((a) => a.status === 'submitted' || a.status === 'reviewed').length;
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -138,12 +155,12 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
           {/* Quick Metrics */}
           <div className="grid grid-cols-3 gap-2.5 min-w-[280px]">
             <div className="paper-card-2 p-3 text-center">
-              <span className="text-[10px] text-muted font-mono uppercase font-bold tracking-wider">Total Units</span>
+              <span className="text-[10px] text-muted font-mono uppercase font-bold tracking-wider">Published</span>
               <p className="text-xl sm:text-2xl font-display font-extrabold text-ink mt-0.5">{totalCount}</p>
             </div>
             <div className="paper-card-2 p-3 text-center">
               <span className="text-[10px] text-muted font-mono uppercase font-bold tracking-wider">Students</span>
-              <p className="text-xl sm:text-2xl font-display font-extrabold text-ink mt-0.5">{students.length}</p>
+              <p className="text-xl sm:text-2xl font-display font-extrabold text-ink mt-0.5">{activeStudentCount}</p>
             </div>
             <div className="paper-card-2 p-3 text-center bg-emerald-500/10 border-emerald-500/30">
               <span className="text-[10px] text-emerald-800 font-mono uppercase font-bold tracking-wider">Submitted</span>
@@ -338,7 +355,7 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by Student Name, Masked ID (XXX1234), SLO description, or HAPS standard..."
+              placeholder="Search by Student Initials, Masked ID (XXX1234), SLO description, or HAPS standard..."
               className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-paper-2 border border-line text-sm text-ink placeholder-muted focus:outline-none focus:border-ink font-sans"
             />
             <Search className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -372,7 +389,7 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
               <option value="1101">Section 1101</option>
               <option value="1201">Section 1201</option>
               <option value="1501">Section 1501</option>
-              <option value="Instructor">Instructor (Dr. Garcia)</option>
+              <option value="Instructor">Instructor (BIOL 2401 Dr. G.)</option>
             </select>
 
             {/* Status Selector */}
@@ -407,10 +424,19 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
           <div className="pt-3 border-t border-line flex flex-wrap items-center justify-between gap-3 bg-acid/20 p-3 rounded-xl border border-acid/50">
             <div className="flex items-center space-x-2 text-xs text-night font-bold font-mono">
               <Shield className="w-4 h-4 text-night" />
-              <span>Instructor Controls: Dr. Victor Garcia M</span>
+              <span>Instructor Controls: BIOL 2401 Dr. G.</span>
             </div>
             
             <div className="flex flex-wrap items-center gap-2">
+              <button
+                id="btn-toggle-pending-slos"
+                onClick={() => setShowPendingSlos((prev) => !prev)}
+                className="btn-secondary py-1 px-3 text-xs flex items-center gap-1.5"
+              >
+                {showPendingSlos ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                <span>{showPendingSlos ? 'Hide Pending SLOs' : `Show Pending (${hiddenPendingCount})`}</span>
+              </button>
+
               <button
                 id="btn-add-allocation"
                 onClick={() => setShowAddModal(true)}
@@ -454,7 +480,7 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
         <div className="px-5 py-4 border-b border-line flex items-center justify-between bg-paper-2">
           <div>
             <h2 className="text-sm font-display font-bold text-ink">
-              Showing {filteredAssignments.length} of {assignments.length} Total Allocations
+              Showing {filteredAssignments.length} of {visibleAssignments.length} {isOwner && showPendingSlos ? 'Total' : 'Published'} Allocations
             </h2>
             <p className="text-xs text-muted">
               Select any student row to view submission status, generate study prompts, or submit notebook links.

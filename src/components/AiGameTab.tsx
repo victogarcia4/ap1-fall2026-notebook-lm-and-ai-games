@@ -490,7 +490,7 @@ export const AiGameTab: React.FC<AiGameTabProps> = ({
             <div className="flex items-center space-x-2 text-emerald-700">
               <ShieldCheck className="w-5 h-5" />
               <h3 className="text-base font-display font-bold text-ink">
-                Award Extra Credit (Dr. Victor Garcia M)
+                Award Extra Credit (BIOL 2401 Dr. G.)
               </h3>
             </div>
 

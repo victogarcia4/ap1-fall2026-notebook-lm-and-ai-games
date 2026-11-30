@@ -22,7 +22,9 @@ import {
   Video,
   Presentation,
   Image as ImageIcon,
-  Layers
+  Layers,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 import { Assignment, ExamCategory, Student } from '../types';
 import { getExamFullName, getSloChapter } from '../data/examSlos';
@@ -48,15 +50,26 @@ export const NotebooksTab: React.FC<NotebooksTabProps> = ({
   const [searchFilter, setSearchFilter] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Grading modal state for Dr. Victor Garcia M
+  // Grading modal state for BIOL 2401 Dr. G.
   const [gradingAssignment, setGradingAssignment] = useState<Assignment | null>(null);
   const [gradeScore, setGradeScore] = useState('');
   const [gradeFeedback, setGradeFeedback] = useState('');
+  const [showPendingSlos, setShowPendingSlos] = useState<boolean>(false);
+
+  // Only show SLOs that have an uploaded NotebookLM outcome or AI Game (unless Owner toggles pending view)
+  const visibleAssignments = useMemo(() => {
+    if (isOwner && showPendingSlos) return assignments;
+    return assignments.filter((a) => Boolean(a.notebookUrl?.trim() || a.gameUrl?.trim()));
+  }, [assignments, isOwner, showPendingSlos]);
+
+  const hiddenPendingCount = useMemo(() => {
+    return assignments.filter((a) => !a.notebookUrl?.trim() && !a.gameUrl?.trim()).length;
+  }, [assignments]);
 
   // Subtab assignments
   const examAssignments = useMemo(() => {
-    return assignments.filter((a) => a.exam === subTab);
-  }, [assignments, subTab]);
+    return visibleAssignments.filter((a) => a.exam === subTab);
+  }, [visibleAssignments, subTab]);
 
   const filteredExamAssignments = useMemo(() => {
     if (!searchFilter.trim()) return examAssignments;
@@ -122,22 +135,34 @@ export const NotebooksTab: React.FC<NotebooksTabProps> = ({
               <BookOpen className="w-3.5 h-3.5" />
               <span>{tab}</span>
               <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-paper-3 text-ink font-mono">
-                {assignments.filter((a) => a.exam === tab).length}
+                {visibleAssignments.filter((a) => a.exam === tab).length}
               </span>
             </button>
           ))}
         </div>
 
-        {/* NotebookLM Launcher Link */}
-        <a
-          href="https://notebooklm.google.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-dark py-2 px-3.5 text-xs font-bold flex items-center space-x-1.5"
-        >
-          <span>Open Google NotebookLM</span>
-          <ExternalLink className="w-3.5 h-3.5" />
-        </a>
+        {/* Owner Toggle & NotebookLM Launcher Link */}
+        <div className="flex items-center gap-2 flex-wrap">
+          {isOwner && (
+            <button
+              id="btn-toggle-pending-notebooks"
+              onClick={() => setShowPendingSlos((prev) => !prev)}
+              className="btn-secondary py-2 px-3 text-xs font-bold flex items-center gap-1.5"
+            >
+              {showPendingSlos ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+              <span>{showPendingSlos ? 'Hide Pending' : `Show Pending (${hiddenPendingCount})`}</span>
+            </button>
+          )}
+          <a
+            href="https://notebooklm.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-dark py-2 px-3.5 text-xs font-bold flex items-center space-x-1.5"
+          >
+            <span>Open Google NotebookLM</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
       </div>
 
       {/* Subtab Header Banner with Ruled Card styling & Rubric Guide */}
@@ -165,7 +190,7 @@ export const NotebooksTab: React.FC<NotebooksTabProps> = ({
           {/* Subtab Progress Metrics */}
           <div className="grid grid-cols-3 gap-2 min-w-[260px]">
             <div className="paper-card-2 p-2.5 text-center">
-              <span className="text-[10px] text-muted font-mono uppercase font-bold">Assigned</span>
+              <span className="text-[10px] text-muted font-mono uppercase font-bold">Published</span>
               <p className="text-lg font-display font-extrabold text-ink">{totalCount}</p>
             </div>
             <div className="paper-card-2 p-2.5 text-center">
@@ -233,7 +258,7 @@ export const NotebooksTab: React.FC<NotebooksTabProps> = ({
             type="text"
             value={searchFilter}
             onChange={(e) => setSearchFilter(e.target.value)}
-            placeholder={`Filter ${subTab} notebooks by student name, ID, or outcome topic...`}
+            placeholder={`Filter ${subTab} notebooks by student initials, ID, or outcome topic...`}
             className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-paper-2 border border-line text-sm text-ink placeholder-muted focus:outline-none focus:border-ink font-sans"
           />
           <Search className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -505,7 +530,7 @@ export const NotebooksTab: React.FC<NotebooksTabProps> = ({
             <div className="flex items-center space-x-2 text-emerald-700">
               <ShieldCheck className="w-5 h-5" />
               <h3 className="text-base font-display font-bold text-ink">
-                Grade NotebookLM Submission (Dr. Victor Garcia M)
+                Grade NotebookLM Submission (BIOL 2401 Dr. G.)
               </h3>
             </div>
             

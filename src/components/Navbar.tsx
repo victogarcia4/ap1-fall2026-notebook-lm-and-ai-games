@@ -38,14 +38,14 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="top-strip">
         <div className="marquee">
           <span>BIOL 2401 • Human Anatomy & Physiology I</span>
-          <span>Dr. Victor Garcia M</span>
+          <span>BIOL 2401 Dr. G.</span>
           <span>Google NotebookLM Audio Podcasts & Briefs</span>
           <span>Google AI Studio Game Arena</span>
           <span>HAPS Standard Outcomes</span>
           <span>Fall 2026</span>
           {/* Repeating for seamless loop */}
           <span>BIOL 2401 • Human Anatomy & Physiology I</span>
-          <span>Dr. Victor Garcia M</span>
+          <span>BIOL 2401 Dr. G.</span>
           <span>Google NotebookLM Audio Podcasts & Briefs</span>
           <span>Google AI Studio Game Arena</span>
           <span>HAPS Standard Outcomes</span>
@@ -77,7 +77,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <p className="text-[11px] text-muted leading-none font-medium flex items-center gap-1">
                 <span>NotebookLM & AI Game SLO Portal</span>
                 <span className="opacity-40">•</span>
-                <span className="font-semibold text-ink">Dr. Victor Garcia M</span>
+                <span className="font-semibold text-ink">BIOL 2401 Dr. G.</span>
               </p>
             </div>
           </div>
@@ -168,7 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <div className="flex items-center space-x-1.5 pl-1.5 border-l border-line">
                 <div className="pill acid py-0.5 pl-1 pr-2.5 font-mono text-[11px] font-bold flex items-center gap-1.5">
                   <DrGarciaAvatar size="sm" showBadge={false} />
-                  <span className="hidden sm:inline">Dr. Garcia (Owner)</span>
+                  <span className="hidden sm:inline">BIOL 2401 Dr. G. (Owner)</span>
                 </div>
                 <button
                   id="btn-logout"

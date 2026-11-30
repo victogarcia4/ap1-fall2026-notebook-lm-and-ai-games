@@ -24,7 +24,7 @@ export default function App() {
   // Main Tab State: 'slos' | 'notebooks' | 'aigame'
   const [activeTab, setActiveTab] = useState<'slos' | 'notebooks' | 'aigame'>('slos');
 
-  // Owner Authentication State (Dr. Victor Garcia M, password: Zulybeth97@)
+  // Owner Authentication State (BIOL 2401 Dr. G.)
   const [isOwner, setIsOwner] = useState<boolean>(false);
   const [showLoginModal, setShowLoginModal] = useState<boolean>(false);
   const [notification, setNotification] = useState<string | null>(null);
@@ -105,7 +105,7 @@ export default function App() {
   // Auth Handlers
   const handleLoginSuccess = () => {
     setIsOwner(true);
-    showToast('Welcome, Dr. Victor Garcia M! Administrative owner rights unlocked.');
+    showToast('Welcome, BIOL 2401 Dr. G.! Administrative owner rights unlocked.');
   };
 
   const handleLogout = () => {
@@ -214,7 +214,7 @@ export default function App() {
       {isOwner && (
         <div className="bg-acid text-night text-xs font-bold py-1.5 px-4 text-center flex items-center justify-center space-x-2 border-b border-ink/20 shadow-sm">
           <ShieldCheck className="w-4 h-4 text-night" />
-          <span className="font-mono">Owner Mode Active: Dr. Victor Garcia M • Creation / Edit / Erase Privileges Enabled</span>
+          <span className="font-mono">Owner Mode Active: BIOL 2401 Dr. G. • Creation / Edit / Erase Privileges Enabled</span>
         </div>
       )}
 
@@ -282,7 +282,7 @@ export default function App() {
           <DrGarciaAvatar size="lg" />
           <div>
             <div className="footer-title text-acid font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-              <span>built by Dr. Victor Garcia M</span>
+              <span>built by BIOL 2401 Dr. G.</span>
               <span className="pill acid text-[10px] py-0 px-1.5 font-mono">Course Architect</span>
             </div>
             <p className="text-xs text-paper/80 m-0 font-sans mt-0.5">

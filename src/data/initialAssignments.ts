@@ -2,9 +2,9 @@ import { Assignment, ExamCategory, Student, AIGameData } from '../types';
 import { INITIAL_STUDENTS } from './students';
 import { ALL_EXAM_SLOS } from './examSlos';
 
-export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v91';
-export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v91';
-export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v91';
+export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v93';
+export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v93';
+export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v93';
 
 export function generateInitialAssignments(): Assignment[] {
   const assignments: Assignment[] = [];
@@ -62,7 +62,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://homeosync-anatomy-physiology-game.ai.studio';
           gameTitle = 'HomeoSync - Anatomy & Physiology Game';
         }
-      } else if (student.id === 'XXX6309') { // Alexa Michelle A. (Section 1501)
+      } else if (student.id === 'XXX6309') { // A. M. A. (Section 1501)
         status = 'submitted';
         if (exam === 'LE1') {
           notebookUrl = 'https://notebook.google.com/notebook/c6445f28-560c-4d4b-9c50-c41afafbf1a0';
@@ -81,7 +81,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/game/alexa-cell-division-arcade';
           gameTitle = 'Cell Division & Mitosis Arcade Quest';
         }
-      } else if (student.id === 'XXX0060') { // Caitlin Elizabeth C. (Section 1101)
+      } else if (student.id === 'XXX0060') { // C. E. C. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/ce76579d-98a9-47a4-b0cb-d7b052f4c54a';
@@ -103,7 +103,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/44115d52-f410-474b-a899-166bb751cbf8?showAssistant=true&showPreview=true&fullscreenApplet=true';
           gameTitle = 'CalciBalance: Calcium Homeostasis & Organ Regulation Lab';
         }
-      } else if (student.id === 'XXX1338') { // Xavier Lemarc B. (Section 1101)
+      } else if (student.id === 'XXX1338') { // X. L. B. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/d42d6729-e808-4222-9178-ed44b9e7d6d2?pli=1';
@@ -121,7 +121,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/fba34b5a-f52a-45e5-870e-0b719761ec10';
           notebookNotes = 'Describe the anatomy of a multipolar neuron (cell body/soma, dendrites, axon, axon hillock, initial segment, synaptic end bulbs).';
         }
-      } else if (student.id === 'XXX5782') { // Daniela Araceli C. (Section 1101)
+      } else if (student.id === 'XXX5782') { // D. A. C. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/5dd058b0-aee4-429c-ab4d-4027765bbf0b';
@@ -143,7 +143,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/7f603830-1bbb-4c05-b037-6d6cd59d8801?showAssistant=true&showPreview=true&fullscreenApplet=true';
           gameTitle = 'Tissue Architect: Integumentary & Musculoskeletal Systems';
         }
-      } else if (student.id === 'XXX8264') { // Yamaly M. (Section 1201)
+      } else if (student.id === 'XXX8264') { // Y. M. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/f9859a64-5bb0-4505-8126-b55eba2780d6';
@@ -165,7 +165,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/e8eeda31-8181-4152-a9a6-6d8447d31162?fullscreenApplet=true';
           gameTitle = 'Homeostasis Unifier: Human Physiology Systems Quest';
         }
-      } else if (student.id === 'XXX8698') { // Noemi Abigail S. (Section 1201)
+      } else if (student.id === 'XXX8698') { // N. A. S. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/2fcc3997-99d8-4a26-bcf8-c191f2590304';
@@ -187,7 +187,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://ai.studio/apps/44019fff-b160-4b75-8332-b15d3f0fb4cb?fullscreenApplet=true';
           gameTitle = 'ArthroLogic: Joint Mechanics & Pathology Game';
         }
-      } else if (student.id === 'XXX8338') { // Yesenia V. (Section 1201)
+      } else if (student.id === 'XXX8338') { // Y. V. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/01878a79-c44c-475f-b9bb-f07db69b300c';
@@ -205,7 +205,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/244ad57a-3747-4b08-82fc-bb2a6ddd6499?pli=1';
           notebookNotes = 'Distinguish between the sympathetic and parasympathetic divisions of the autonomic nervous system in structural origin, pathway lengths, and bodily functions.';
         }
-      } else if (student.id === 'XXX5971') { // Angel Adrian M. (Section 1201)
+      } else if (student.id === 'XXX5971') { // A. A. M. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/14a78504-72bc-4513-a719-095c983e3db7';
@@ -227,7 +227,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/c5a47a51-e518-4e7f-a110-6e899c6da94e?showAssistant=true&showPreview=true&fullscreenApplet=true';
           gameTitle = 'BioFoundations: Chemical & Cellular Tissue Physiology';
         }
-      } else if (student.id === 'XXX3232') { // Jessica Renee T. (Section 1201)
+      } else if (student.id === 'XXX3232') { // J. R. T. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/f57f69ba-bf00-4001-8c23-422ce53752dc';
@@ -249,7 +249,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/80622894-1040-46af-b376-6778cdfe8de3?showAssistant=true&showPreview=true&fullscreenApplet=true';
           gameTitle = 'NeuroPathways: Somatic & Autonomic Nervous Systems Quest';
         }
-      } else if (student.id === 'XXX9974') { // Jaslen P. (Section 1201)
+      } else if (student.id === 'XXX9974') { // J. P. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/63ec6481-b10c-4ae5-aebd-3840dd98b112';
@@ -271,7 +271,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/b4ddbcb9-302e-4289-b110-2910c48b67ff?fullscreenApplet=true&showAssistant=true&showPreview=true';
           gameTitle = 'Metabolic Bioenergetics & Respiration Arena';
         }
-      } else if (student.id === 'XXX9253') { // Cyaira B. (Section 1501)
+      } else if (student.id === 'XXX9253') { // C. B. (Section 1501)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/ac83f241-7af3-48aa-9d8f-4e23b3fceb13';
@@ -293,7 +293,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/c756a7e3-ac3b-454a-9cf3-1600c6c76bc8?showAssistant=true&showPreview=true&fullscreenApplet=true';
           gameTitle = 'Metabolic Pathways & Physiological Demands Game';
         }
-      } else if (student.id === 'XXX1580') { // Alyssa D. (Section 1101)
+      } else if (student.id === 'XXX1580') { // A. D. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/a8d9f660-4ef1-4ebe-837d-23ace1b9aef2';
@@ -311,7 +311,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/8d8c6c32-0e06-44f6-8683-f66119b2b4b2';
           notebookNotes = 'Explain the ionic basis and phases of an action potential (depolarization, repolarization, hyperpolarization, absolute and relative refractory periods).';
         }
-      } else if (student.id === 'XXX9119') { // Dana Yvette D. (Section 1501)
+      } else if (student.id === 'XXX9119') { // D. Y. D. (Section 1501)
         if (exam === 'LE2') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/a0ff1896-3301-4a2f-895d-7054f883879e';
@@ -329,7 +329,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/fef0cbcd-a562-4c8c-b6a3-8955043bd4c2?showAssistant=true&showPreview=true';
           gameTitle = 'Calcium Equilibrium: A&P Homeostasis Game';
         }
-      } else if (student.id === 'XXX6640') { // Ellyannie Q. (Section 1501)
+      } else if (student.id === 'XXX6640') { // E. Q. (Section 1501)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/acf49af3-8e45-48aa-90de-a9182daa03d7';
@@ -347,7 +347,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/6cd56945-3a43-48ad-824d-aac39187c6be';
           notebookNotes = 'Distinguish between excitatory postsynaptic potentials (EPSPs) and inhibitory postsynaptic potentials (IPSPs), and explain temporal and spatial summation.';
         }
-      } else if (student.id === 'XXX3449') { // Hannah W. (Section 1201)
+      } else if (student.id === 'XXX3449') { // H. W. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/d8750931-4dbc-483a-b9d2-c8bb7e71376f';
@@ -369,7 +369,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://homeosync-a-p-i-homeostasis-synthesis-game.ai.studio/';
           gameTitle = 'HomeoSync v1.0: Cybernetic Homeostasis & Cross-System Synthesis';
         }
-      } else if (student.id === 'XXX4134') { // Anned Abigail G. (Section 1501)
+      } else if (student.id === 'XXX4134') { // A. A. G. (Section 1501)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/ada491dd-74c1-4603-9789-6184106d1a25';
@@ -387,7 +387,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/5920ce93-5e30-4574-ba85-462f3774b9b1';
           notebookNotes = 'Explain the ionic basis and phases of an action potential (depolarization, repolarization, hyperpolarization, absolute and relative refractory periods).';
         }
-      } else if (student.id === 'XXX4555') { // Mia Pamela R. (Section 1201)
+      } else if (student.id === 'XXX4555') { // M. P. R. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/69e840e0-67dd-4efe-9add-01303449dffd';
@@ -409,7 +409,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/5ed18507-22ed-463a-b7f4-6b67a2e8498c?fullscreenApplet=true&showAssistant=true&showPreview=true';
           gameTitle = 'Tissue Matrix: Integumentary & Musculoskeletal A&P Game';
         }
-      } else if (student.id === 'XXX9964') { // Connie S. (Section 1101)
+      } else if (student.id === 'XXX9964') { // C. S. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/8636de56-7548-41db-86b5-a17039252e7d';
@@ -427,13 +427,13 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/0f1eba93-ea89-4dd7-9c21-6adf322bbeef';
           notebookNotes = 'Differentiate between general (somatic and visceral) senses and special senses (vision, hearing, equilibrium, olfaction, gustation).';
         }
-      } else if (student.id === 'XXX2888') { // Katherine C. (Section 1101)
+      } else if (student.id === 'XXX2888') { // K. C. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/08d433f3-45c7-40c0-9d3a-3a86da225d55';
           notebookNotes = 'Compare and contrast positive and negative feedback mechanisms, providing physiological examples of each.';
         }
-      } else if (student.id === 'XXX9456') { // Dayami A. (Section 1201)
+      } else if (student.id === 'XXX9456') { // D. A. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/9c8164ba-b12d-4f40-95f9-ae0abb37c890';
@@ -455,7 +455,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/6e9334d9-760a-4662-8bf4-811dd7cad3dc?fullscreenApplet=true&showAssistant=true&showPreview=true';
           gameTitle = 'Guide One Red Blood Cell Through Both Circuits of the Human Heart';
         }
-      } else if (student.id === 'XXX9701') { // Leslie Ann B. (Section 1501)
+      } else if (student.id === 'XXX9701') { // L. A. B. (Section 1501)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/f8693d47-c0a8-4eca-9595-e290499175ed';
@@ -469,7 +469,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/0f2333a3-e443-4b6f-b9a1-bace96c8eb1e';
           notebookNotes = 'Identify the microscopic structure of compact bone (osteons, concentric lamellae, central canal, canaliculi, lacunae) and spongy bone (trabeculae).';
         }
-      } else if (student.id === 'XXX8028') { // Miley T. (Section 1501)
+      } else if (student.id === 'XXX8028') { // M. T. (Section 1501)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/c248316c-cf68-41b2-a446-93e7e8b40e26';
@@ -491,7 +491,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/3051a604-b1f4-49d9-827d-144b917e9183?fullscreenApplet=true&showAssistant=true&showPreview=true';
           gameTitle = 'CardioQuest: A&P Heart Flow & Hemodynamics';
         }
-      } else if (student.id === 'XXX0817') { // Katherine C. (Section 1101)
+      } else if (student.id === 'XXX0817') { // K. C. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/68b8850d-ede6-4f6b-a28a-e33e820074b9';
@@ -505,7 +505,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/fbcdb247-6151-47f1-ba69-5df0ffb9d573';
           notebookNotes = 'Describe how the location and distribution of red and yellow bone marrow varies across a lifetime.';
         }
-      } else if (student.id === 'XXX7055') { // Blanca E. G. (Section 1101)
+      } else if (student.id === 'XXX7055') { // B. E. G. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/b55387e1-7153-46d3-9a1a-0d6028ea1ce2';
@@ -523,7 +523,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/908cef3a-e588-4668-a426-73b369b1f632?fullscreenApplet=true&showAssistant=true&showPreview=true';
           gameTitle = 'Nexus A&P: Homeostasis Master Game';
         }
-      } else if (student.id === 'XXX2513') { // Steven Lucky S. (Section 1501)
+      } else if (student.id === 'XXX2513') { // S. L. S. (Section 1501)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/b9a47789-af3b-46f7-a281-1a18f033e623';
@@ -545,13 +545,13 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/22d86fa8-8b7f-4176-8ed5-079f5e838e72?fullscreenApplet=true&showAssistant=true&showPreview=true';
           gameTitle = 'BioFoundation: Cellular to Tissue A&P Game';
         }
-      } else if (student.id === 'XXX9206' || student.name.includes('Jesus')) { // Jesus L. (Section 1201)
+      } else if (student.id === 'XXX9206') { // J. L. (Section 1201)
         if (exam === 'LE4') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/a4a123dd-4f57-4669-84fd-be4a4ebcde97';
           notebookNotes = 'Detail the countercurrent multiplier and urea trapping mechanisms forming concentrated urine under ADH.';
         }
-      } else if (student.id === 'XXX6008') { // Giovanni Eraquio D. (Section 1101)
+      } else if (student.id === 'XXX6008') { // G. E. D. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/b435e5b4-145a-4ad6-bd03-360699d3fa15';
@@ -569,7 +569,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/6e0a9e93-5f9e-4a1d-bfb7-c59ebf6c00d0';
           notebookNotes = 'Compare and contrast graded potentials and action potentials in amplitude, duration, propagation, and channels involved.';
         }
-      } else if (student.id === 'XXX6820') { // Quincy Jerrod G. (Section 1501)
+      } else if (student.id === 'XXX6820') { // Q. J. G. (Section 1501)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/dcf3c8ab-5590-4e22-8a7a-80a9d0eec93d';
@@ -587,7 +587,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/9fcfd0b1-74bd-4b7c-89b4-c94f355f6d05';
           notebookNotes = 'Explain how the resting membrane potential (RMP) is established and maintained across neuronal membranes.';
         }
-      } else if (student.id === 'XXX8723') { // Luz R. (Section 1201)
+      } else if (student.id === 'XXX8723') { // L. R. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/25a66ee8-8db7-47ff-87e5-8b98affd6a8c';
@@ -605,7 +605,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/97310ab7-b266-42e2-b781-b0381d9dfefc';
           notebookNotes = 'Explain the functions of the limbic system in emotion and memory, and the reticular activating system (RAS) in consciousness and arousal.';
         }
-      } else if (student.id === 'XXX8157') { // Thalia De La Caridad R. (Section 1201)
+      } else if (student.id === 'XXX8157') { // T. D. L. C. R. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/60553a35-8d34-4ec0-96cb-5cf9e401111b';
@@ -623,7 +623,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/202effd3-58c8-47e5-a4e1-a7f8893339d3';
           notebookNotes = 'Describe the cross-sectional anatomy of the spinal cord (anterior/posterior/lateral horns, funiculi, central canal) and its major ascending and descending tracts.';
         }
-      } else if (student.id === 'XXX0234') { // Regina F. (Section 1101)
+      } else if (student.id === 'XXX0234') { // R. F. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/4c335af4-a1cf-48a7-9a08-816ae55b4644?authuser=1';
@@ -641,7 +641,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/3d3b1e79-a669-443a-91d8-b7266f35b5c6';
           notebookNotes = 'Explain how chemical synaptic transmission occurs from presynaptic action potential to neurotransmitter release and postsynaptic response.';
         }
-      } else if (student.id === 'XXX1930') { // Ashlie Nancie G. (Section 1101)
+      } else if (student.id === 'XXX1930') { // A. N. G. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/225ddc70-59e8-4ec7-aa7f-24b3534ecf8d';
@@ -659,7 +659,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/d603a41e-4947-4042-87e7-1b34dd0d5e05';
           notebookNotes = 'Distinguish between excitatory postsynaptic potentials (EPSPs) and inhibitory postsynaptic potentials (IPSPs), and explain temporal and spatial summation.';
         }
-      } else if (student.id === 'XXX8782') { // Yarely C. (Section 1201)
+      } else if (student.id === 'XXX8782') { // Y. C. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/b1b8dfd1-3c40-412d-ac52-ce0cf1d6554c';
@@ -681,7 +681,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/6a29bb9e-50d9-4e28-bd83-5ee1b22881ae?fullscreenApplet=true';
           gameTitle = 'Tissue Architect: A&P Histology Quest';
         }
-      } else if (student.id === 'XXX7626') { // William T. (Section 1201)
+      } else if (student.id === 'XXX7626') { // W. T. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/b1e84672-d7ca-4eed-84b3-f1806900857a';
@@ -699,7 +699,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/a50403d2-a5fa-4243-bfdf-71ee5490f8fd';
           notebookNotes = 'Identify the 12 pairs of cranial nerves by Roman numeral and name, classifying their functional fiber types (sensory, motor, mixed) and major actions.';
         }
-      } else if (student.id === 'XXX1836') { // Zainab S. (Section 1201)
+      } else if (student.id === 'XXX1836') { // Z. S. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/2d6c53ea-ef1b-473c-bcaf-e517688c7f27';
@@ -721,7 +721,7 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/6c2c6d3c-510d-4e07-bbb5-14c22ba608bc?fullscreenApplet=true&showAssistant=true&showPreview=true';
           gameTitle = 'Action Potential Odyssey: The Neural Reflex Arc';
         }
-      } else if (student.id === 'XXX2796') { // Asia Amyrie W. (Section 1501)
+      } else if (student.id === 'XXX2796') { // A. A. W. (Section 1501)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/6ffaf8c8-3cdc-4462-8291-1c0ff2186385';
@@ -739,7 +739,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/1c26b944-0c01-4b8e-8ab1-5407d7a8f211';
           notebookNotes = 'Examine CNS and PNS divisions, brain structures, meninges, CSF circulation, spinal cord tracts, reflex arcs, and autonomic pathways.';
         }
-      } else if (student.id === 'XXX8925') { // Donmonique D. (Section 1201)
+      } else if (student.id === 'XXX8925') { // D. D. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/c4c0d7c1-3b35-42a9-b08b-e9063852e497';
@@ -753,7 +753,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/082bb3a3-838d-47e9-95e7-d98ddf33dd96';
           notebookNotes = 'Compare and contrast interstitial (lengthwise) and appositional (width) bone growth.';
         }
-      } else if (student.id === 'XXX5519') { // Dulce Maria C. (Section 1501)
+      } else if (student.id === 'XXX5519') { // D. M. C. (Section 1501)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/b71ba69e-6564-457f-9cf3-9e348c8f0ef1';
@@ -771,7 +771,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/ab5d2058-8764-46a1-bd9e-216286220819';
           notebookNotes = 'Describe the structure and functions of myelin, the neurilemma, and nodes of Ranvier.';
         }
-      } else if (student.id === 'XXX7808') { // Katherine Stephanie T. (Section 1101)
+      } else if (student.id === 'XXX7808') { // K. S. T. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/0d8e48cd-33cf-49bb-bf05-0ba930959218?pli=1';
@@ -793,13 +793,13 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://aistudio.google.com/apps/aaf819ff-bcc8-4bc6-840d-fbcb43daa183?showAssistant=true&showPreview=true&fullscreenApplet=true';
           gameTitle = 'Code of Life: The Protein Synthesis Engine';
         }
-      } else if (student.id === 'XXX8219') { // Ana Daniela L. (Section 1101)
+      } else if (student.id === 'XXX8219') { // A. D. L. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/b729a57d-eb6d-47bf-81ba-316f9478e5a9';
           notebookNotes = 'Explain the four levels of protein structure (primary, secondary, tertiary, quaternary) and the consequences of denaturation.';
         }
-      } else if (student.id === 'XXX1045') { // John Orlando M. (Section 1101)
+      } else if (student.id === 'XXX1045') { // J. O. M. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/1c0be0f5-c6e6-4a17-b33c-8b64d7577626?authuser=1';
@@ -817,13 +817,13 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/d4ae1eea-61a7-4336-b84c-e3d633d5a87b';
           notebookNotes = 'Describe the structural and functional components of a somatic reflex arc and differentiate monosynaptic and polysynaptic reflexes.';
         }
-      } else if (student.id === 'XXX4589') { // Christopher Kareen B. (Section 1101)
+      } else if (student.id === 'XXX4589') { // C. K. B. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/42074515-7c4e-48f8-a232-d15a4e03740f';
           notebookNotes = 'List and describe the location of major anatomical regions and abdominopelvic quadrants.';
         }
-      } else if (student.id === 'XXX7615') { // Jax R. (Section 1101)
+      } else if (student.id === 'XXX7615') { // J. R. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/990cde96-2338-4adb-954d-09541d5089e7';
@@ -837,7 +837,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/fb2f2224-c5c5-4a89-b521-3a9527d843c4';
           notebookNotes = 'Distinguish between the sympathetic and parasympathetic divisions of the autonomic nervous system in structural origin, pathway lengths, and bodily functions.';
         }
-      } else if (student.id === 'XXX5287') { // Samantha Nevaeh R. (Section 1101)
+      } else if (student.id === 'XXX5287') { // S. N. R. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/bbf9aaaf-a9c4-453f-94df-de4d0e389149';
@@ -855,7 +855,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/bcf80661-14a6-46bc-8ddb-36e9813d9b07';
           notebookNotes = 'Compare sympathetic and parasympathetic neurotransmitters (acetylcholine, norepinephrine) and their adrenergic and cholinergic receptor types on visceral effectors.';
         }
-      } else if (student.id === 'XXX6428') { // Angel Kamsi O. (Section 1101)
+      } else if (student.id === 'XXX6428') { // A. K. O. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/eb600c90-3471-4a17-9916-01b32b5b96a8?original_referer=https:%2F%2Fd2l.lonestar.edu%23';
@@ -873,7 +873,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/b08e4771-b588-4ab6-b11f-d80ea1b64900';
           notebookNotes = 'Identify the 12 pairs of cranial nerves by Roman numeral and name, classifying their functional fiber types (sensory, motor, mixed) and major actions.';
         }
-      } else if (student.id === 'XXX5965') { // Shelby Gemese H. (Section 1101)
+      } else if (student.id === 'XXX5965') { // S. G. H. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/b59c93a8-3e4e-499a-bec9-825e2e6d0425';
@@ -891,13 +891,13 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/26de7b91-4fc6-45cc-b897-0d5964a5df3d';
           notebookNotes = 'Discuss the formation, circulation, and functions of cerebrospinal fluid (CSF) through the ventricular system and subarachnoid space.';
         }
-      } else if (student.id === 'XXX2484') { // Gabrielle Nicole R. (Section 1101)
+      } else if (student.id === 'XXX2484') { // G. N. R. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/74553f4f-9527-4ed6-b92f-40116db975cf';
           notebookNotes = 'Compare and contrast vesicular transport mechanisms: phagocytosis, pinocytosis, receptor-mediated endocytosis, and exocytosis.';
         }
-      } else if (student.id === 'XXX0125') { // Monserrat Adela S. (Section 1101)
+      } else if (student.id === 'XXX0125') { // M. A. S. (Section 1101)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/abc745af-8247-40b3-a541-df7818fb6b24';
@@ -911,13 +911,13 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/5dc16868-f801-4db9-bf8a-33d48a807d7f';
           notebookNotes = 'Describe the sequence of events involved in excitation-contraction coupling and the cross-bridge cycle of skeletal muscle contraction.';
         }
-      } else if (student.id === 'XXX6488') { // Alayzia R. (Section 1501)
+      } else if (student.id === 'XXX6488') { // A. R. (Section 1501)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/ef2bc406-a96a-40af-92c9-7af62bae6207';
           notebookNotes = 'Define acid, base, buffer, and interpret the pH scale with respect to hydrogen ion concentration.';
         }
-      } else if (student.id === 'XXX7078') { // Fatinah Aminah M. (Section 1501)
+      } else if (student.id === 'XXX7078') { // F. A. M. (Section 1501)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/54c68003-1a57-44ce-8cc1-66ea0be6f2c9';
@@ -931,7 +931,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/f6717abe-e2a1-4166-9b8b-b8351f91ac32';
           notebookNotes = 'Identify major bones and anatomical landmarks of the axial skeleton (skull, vertebral column, thoracic cage).';
         }
-      } else if (student.id === 'XXX2582') { // Kayla Yaretzy G. (Section 1501)
+      } else if (student.id === 'XXX2582') { // K. Y. G. (Section 1501)
         if (exam === 'LE2') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/f8a0607c-6b72-4acb-b587-ccec183fc5a1';
@@ -941,7 +941,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/1cc1b30a-8ad7-4264-b7b3-ad703ac06b45';
           notebookNotes = 'Classify bones of the human skeleton based on their shape (long, short, flat, irregular, sesamoid).';
         }
-      } else if (student.id === 'XXX7365') { // Fatima D. (Section 1201)
+      } else if (student.id === 'XXX7365') { // F. D. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/3b4bffd9-aa6d-45ec-b85d-d84675f48f5c';
@@ -963,13 +963,13 @@ export function generateInitialAssignments(): Assignment[] {
           gameUrl = 'https://skeletal-muscle-contraction-game.ai.studio/';
           gameTitle = 'Skeletal Muscle Contraction: The Bio-Circuit';
         }
-      } else if (student.id === 'XXX9205') { // Itzel Danay L. (Section 1201)
+      } else if (student.id === 'XXX9205') { // I. D. L. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/fcff15d6-aa7b-44b7-9a7c-4ceaab462506';
           notebookNotes = 'Describe the physiologically important properties of water (solvency, thermal stability, reactivity, lubrication).';
         }
-      } else if (student.id === 'XXX9509') { // Valerie Angela C. (Section 1201)
+      } else if (student.id === 'XXX9509') { // V. A. C. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/9c385ba8-e564-4761-b6a4-37467e2eb8e0?original_referer=https:%2F%2Fd2l.lonestar.edu%23';
@@ -987,13 +987,13 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/c542929b-052e-4693-a304-c1ed7c628fa8';
           notebookNotes = 'Describe the structure and functions of myelin, the neurilemma, and nodes of Ranvier.';
         }
-      } else if (student.id === 'XXX7444') { // Denae Jovan C. (Section 1201)
+      } else if (student.id === 'XXX7444') { // D. J. C. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/2531740a-b1cd-44c5-8f5e-912075f62774';
           notebookNotes = 'Define homeostasis and explain the components of a homeostatic mechanism (receptor, control center, effector).';
         }
-      } else if (student.id === 'XXX3673') { // Camila I. (Section 1201)
+      } else if (student.id === 'XXX3673') { // C. I. (Section 1201)
         if (exam === 'LE1') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/54b64743-e973-42f1-b5e7-13066ce325fe';
@@ -1007,7 +1007,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookUrl = 'https://notebook.google.com/notebook/ebc99fbd-6f88-4be8-b604-e839fea9d2f9';
           notebookNotes = 'Compare continuous conduction in unmyelinated axons with saltatory conduction in myelinated axons.';
         }
-      } else if (student.id === 'XXX9112') { // Carmen Stephany A. (Section 1201)
+      } else if (student.id === 'XXX9112') { // C. S. A. (Section 1201)
         if (exam === 'LE2') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/694d4573-a3c5-4aa6-bc97-f1458615e912';
@@ -1024,10 +1024,10 @@ export function generateInitialAssignments(): Assignment[] {
       }
 
       const isSubmitted = status === 'submitted' || status === 'reviewed';
-      const isJesusLE4 = (student.id === 'XXX9206' || student.name.includes('Jesus')) && exam === 'LE4';
-      const isZainabLE4 = student.id === 'XXX1836' && exam === 'LE4';
-      const isConnieLE3 = student.id === 'XXX9964' && exam === 'LE3';
-      const isWilliamT = student.id === 'XXX7626';
+      const isJL_LE4 = student.id === 'XXX9206' && exam === 'LE4';
+      const isZS_LE4 = student.id === 'XXX1836' && exam === 'LE4';
+      const isCS_LE3 = student.id === 'XXX9964' && exam === 'LE3';
+      const isWT = student.id === 'XXX7626';
 
       let finalSloId = slo.id;
       let finalSloText = slo.text;
@@ -1035,25 +1035,25 @@ export function generateInitialAssignments(): Assignment[] {
       let finalHapsNominal = slo.hapsNominal;
       let finalChapter = slo.chapter;
 
-      if (isJesusLE4) {
+      if (isJL_LE4) {
         finalSloId = 'LE4-SLO-ADV';
         finalSloText = 'Detail the countercurrent multiplier and urea trapping mechanisms forming concentrated urine under ADH.';
         finalHapsCode = 'AP-19-N-04-03';
         finalHapsNominal = 'Countercurrent multiplier & urea trapping under ADH';
         finalChapter = 'Renal Physiology / ADH';
-      } else if (isZainabLE4) {
+      } else if (isZS_LE4) {
         finalSloId = 'LE4-SLO-RMP';
         finalSloText = 'Define resting membrane potential (RMP) and explain how the Na+/K+ ATPase pump maintains it.';
         finalHapsCode = 'AP-19-H-04-01';
         finalHapsNominal = 'Resting membrane potential across neuronal membranes';
         finalChapter = 'Chapter 10';
-      } else if (isConnieLE3) {
+      } else if (isCS_LE3) {
         finalSloId = 'LE3-SLO-29';
         finalSloText = 'Interpret a graph of tension vs. stimulus intensity and explain motor unit recruitment and the size principle.';
         finalHapsCode = 'AP-19-G-06-04';
         finalHapsNominal = 'Recruitment and tension vs stimulus intensity';
         finalChapter = 'Chapter 9';
-      } else if (isWilliamT) {
+      } else if (isWT) {
         if (exam === 'LE1') {
           finalSloId = 'LE1-SLO-21';
           finalSloText = 'Define resting membrane potential (RMP) and explain how the Na+/K+ ATPase pump maintains it.';
@@ -1120,7 +1120,7 @@ export function generateInitialAIGames(): AIGameData[] {
     {
       id: 'game-demo-1',
       studentId: '9990001',
-      studentName: 'Dr. Victor Garcia M',
+      studentName: 'BIOL 2401 Dr. G.',
       studentSection: 'Instructor',
       sloText: 'Synthesize the fundamental homeostatic mechanisms that unify all organ systems in Human Anatomy & Physiology I.',
       hapsCode: 'AP-19-A-07-01',
@@ -1150,7 +1150,7 @@ export function generateInitialAIGames(): AIGameData[] {
     {
       id: 'game-demo-2',
       studentId: 'XXX6309',
-      studentName: 'Alexa Michelle A.',
+      studentName: 'A. M. A.',
       studentSection: '1501',
       sloText: 'Explain how a cell divides.',
       hapsCode: 'AP-19-C-13-01',
@@ -1172,9 +1172,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-caitlin-c',
+      id: 'game-cec-0060',
       studentId: 'XXX0060',
-      studentName: 'Caitlin Elizabeth C.',
+      studentName: 'C. E. C.',
       studentSection: '1101',
       sloText: 'Explain how calcium homeostasis is dynamically regulated through interactions among bone tissue, hormones, and the kidneys (Chapter 7).',
       hapsCode: 'AP-19-F-09-01',
@@ -1213,9 +1213,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-daniela-c',
+      id: 'game-dac-5782',
       studentId: 'XXX5782',
-      studentName: 'Daniela Araceli C.',
+      studentName: 'D. A. C.',
       studentSection: '1101',
       sloText: 'Compare and contrast how the four primary tissue types contribute to the structure and function of the integumentary and musculoskeletal systems (Chapters 5–9).',
       hapsCode: 'AP-19-D-01-03',
@@ -1264,9 +1264,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-yamaly-m',
+      id: 'game-ym-8264',
       studentId: 'XXX8264',
-      studentName: 'Yamaly M.',
+      studentName: 'Y. M.',
       studentSection: '1201',
       sloText: 'Synthesize the fundamental homeostatic mechanisms that unify all organ systems in Human Anatomy & Physiology I.',
       hapsCode: 'AP-19-A-07-01',
@@ -1299,9 +1299,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-angel-m',
+      id: 'game-aam-5971',
       studentId: 'XXX5971',
-      studentName: 'Angel Adrian M.',
+      studentName: 'A. A. M.',
       studentSection: '1201',
       sloText: 'Explain how chemistry, cellular biology, and transport mechanisms establish the biological foundation for tissue function (Chapters 1–3).',
       hapsCode: 'AP-19-F-02-01',
@@ -1329,9 +1329,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-jaslen-p',
+      id: 'game-jp-9974',
       studentId: 'XXX9974',
-      studentName: 'Jaslen P.',
+      studentName: 'J. P.',
       studentSection: '1201',
       sloText: 'Correlate cellular metabolism and respiration pathways with physiological energy demands across active human tissues (Chapter 4).',
       hapsCode: 'AP-19-O-01-04',
@@ -1359,9 +1359,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-hannah-w',
+      id: 'game-hw-3449',
       studentId: 'XXX3449',
-      studentName: 'Hannah W.',
+      studentName: 'H. W.',
       studentSection: '1201',
       sloText: 'Synthesize the fundamental homeostatic mechanisms that unify all organ systems in Human Anatomy & Physiology I.',
       hapsCode: 'AP-19-A-07-01',
@@ -1399,9 +1399,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-mia-r',
+      id: 'game-mpr-4555',
       studentId: 'XXX4555',
-      studentName: 'Mia Pamela R.',
+      studentName: 'M. P. R.',
       studentSection: '1201',
       sloText: 'Compare and contrast how the four primary tissue types contribute to the structure and function of the integumentary and musculoskeletal systems (Chapters 5–9).',
       hapsCode: 'AP-19-D-01-03',
@@ -1439,9 +1439,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-jessica-t',
+      id: 'game-jrt-3232',
       studentId: 'XXX3232',
-      studentName: 'Jessica Renee T.',
+      studentName: 'J. R. T.',
       studentSection: '1201',
       sloText: 'Compare and contrast the somatic motor nervous system and autonomic nervous system in target tissues, pathways, and neurochemistry (Chapters 11 & 12).',
       hapsCode: 'AP-19-H-02-03',
@@ -1479,9 +1479,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-miley-t',
+      id: 'game-mt-8028',
       studentId: 'XXX8028',
-      studentName: 'Miley T.',
+      studentName: 'M. T.',
       studentSection: '1501',
       sloText: 'Correlate cellular metabolism and respiration pathways with physiological energy demands across active human tissues (Chapter 4).',
       hapsCode: 'AP-19-O-01-04',
@@ -1519,9 +1519,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-steven-s',
+      id: 'game-sls-2513',
       studentId: 'XXX2513',
-      studentName: 'Steven Lucky S.',
+      studentName: 'S. L. S.',
       studentSection: '1501',
       sloText: 'Explain how chemistry, cellular biology, and transport mechanisms establish the biological foundation for tissue function (Chapters 1–3).',
       hapsCode: 'AP-19-F-02-01',
@@ -1559,9 +1559,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-dana-d',
+      id: 'game-dyd-9119',
       studentId: 'XXX9119',
-      studentName: 'Dana Yvette D.',
+      studentName: 'D. Y. D.',
       studentSection: '1501',
       sloText: 'Explain how calcium homeostasis is dynamically regulated through negative feedback loops involving parathyroid hormone (PTH), calcitonin, osteoclasts, and kidneys.',
       hapsCode: 'AP-19-F-04-03',
@@ -1599,9 +1599,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-cyaira-b',
+      id: 'game-cb-9253',
       studentId: 'XXX9253',
-      studentName: 'Cyaira B.',
+      studentName: 'C. B.',
       studentSection: '1501',
       sloText: 'Correlate cellular metabolism and respiration pathways with physiological energy demands during resting, exercise, and fasting states.',
       hapsCode: 'AP-19-C-05-06',
@@ -1639,9 +1639,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-noemi-s',
+      id: 'game-nas-8698',
       studentId: 'XXX8698',
-      studentName: 'Noemi Abigail S.',
+      studentName: 'N. A. S.',
       studentSection: '1201',
       sloText: 'Evaluate how the structural classification of joints directly dictates mobility, stability, and susceptibility to clinical pathology (Chapter 8).',
       hapsCode: 'AP-19-F-08-01',
@@ -1679,9 +1679,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-yarely-c',
+      id: 'game-yc-8782',
       studentId: 'XXX8782',
-      studentName: 'Yarely C.',
+      studentName: 'Y. C.',
       studentSection: '1201',
       sloText: 'Compare and contrast how the four primary tissue types contribute to the structure and function of the integumentary and musculoskeletal systems (Chapters 5–9).',
       hapsCode: 'AP-19-D-01-01',
@@ -1719,9 +1719,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-fatima-d',
+      id: 'game-fd-7365',
       studentId: 'XXX7365',
-      studentName: 'Fatima D.',
+      studentName: 'F. D.',
       studentSection: '1201',
       sloText: 'Integrate the events of neural excitation, neuromuscular junction transmission, and sliding filament contraction in skeletal muscle performance (Chapters 9 & 10).',
       hapsCode: 'AP-19-G-03-01',
@@ -1770,9 +1770,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-blanca-g',
+      id: 'game-beg-7055',
       studentId: 'XXX7055',
-      studentName: 'Blanca E. G.',
+      studentName: 'B. E. G.',
       studentSection: '1101',
       sloText: 'Synthesize the fundamental homeostatic mechanisms that unify all organ systems in Human Anatomy & Physiology I.',
       hapsCode: 'AP-19-A-07-01',
@@ -1821,9 +1821,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-zainab-s',
+      id: 'game-zs-1836',
       studentId: 'XXX1836',
-      studentName: 'Zainab S.',
+      studentName: 'Z. S.',
       studentSection: '1201',
       sloText: 'Define resting membrane potential (RMP) and explain how the Na+/K+ ATPase pump maintains it.',
       hapsCode: 'AP-19-H-04-01',
@@ -1872,9 +1872,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-katherine-t',
+      id: 'game-kst-7808',
       studentId: 'XXX7808',
-      studentName: 'Katherine Stephanie T.',
+      studentName: 'K. S. T.',
       studentSection: '1101',
       sloText: 'Define the genetic code, transcription, and translation, detailing how genetic information directs protein synthesis.',
       hapsCode: 'AP-19-C-14-01',
@@ -1923,9 +1923,9 @@ export function generateInitialAIGames(): AIGameData[] {
       ],
     },
     {
-      id: 'game-dayami-a',
+      id: 'game-da-9456',
       studentId: 'XXX9456',
-      studentName: 'Dayami A.',
+      studentName: 'D. A.',
       studentSection: '1201',
       sloText: 'Synthesize the fundamental homeostatic mechanisms that unify all organ systems in Human Anatomy & Physiology I.',
       hapsCode: 'AP-19-A-07-01',

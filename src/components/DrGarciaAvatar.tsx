@@ -58,7 +58,7 @@ export const DrGarciaAvatar: React.FC<DrGarciaAvatarProps> = ({
         {!hasError && imgSrc ? (
           <img
             src={imgSrc}
-            alt="Dr. Victor Garcia M"
+            alt="BIOL 2401 Dr. G."
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
             onError={handleImageError}

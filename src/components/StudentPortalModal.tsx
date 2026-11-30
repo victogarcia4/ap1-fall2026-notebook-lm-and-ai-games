@@ -46,8 +46,12 @@ export const StudentPortalModal: React.FC<StudentPortalModalProps> = ({
     setSelectedStudent(student);
   };
 
+  const uploadedAssignments = assignments.filter(
+    (a) => Boolean(a.notebookUrl?.trim() || a.gameUrl?.trim())
+  );
+
   const studentAssignments = selectedStudent
-    ? assignments.filter((a) => a.studentId === selectedStudent.id)
+    ? uploadedAssignments.filter((a) => a.studentId === selectedStudent.id)
     : [];
 
   const handleCopy = (assignment: Assignment) => {
@@ -59,10 +63,12 @@ export const StudentPortalModal: React.FC<StudentPortalModalProps> = ({
     setTimeout(() => setCopiedId(null), 2000);
   };
 
+  const studentsWithUploads = new Set(uploadedAssignments.map((a) => a.studentId));
   const filteredStudents = students.filter(
     (s) =>
-      s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      s.id.toLowerCase().includes(searchQuery.toLowerCase())
+      studentsWithUploads.has(s.id) &&
+      (s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        s.id.toLowerCase().includes(searchQuery.toLowerCase()))
   );
 
   return (
@@ -84,7 +90,7 @@ export const StudentPortalModal: React.FC<StudentPortalModalProps> = ({
           </div>
           <div>
             <h2 className="text-lg font-display font-bold text-ink">Student Personal SLO Dashboard</h2>
-            <p className="text-xs text-muted font-mono">Search by your masked ID (XXX1234), last 4 digits, or Name to view all 5 assigned outcomes</p>
+            <p className="text-xs text-muted font-mono">Search by your masked ID (XXX1234), last 4 digits, or Initials to view uploaded outcomes</p>
           </div>
         </div>
 
@@ -95,7 +101,7 @@ export const StudentPortalModal: React.FC<StudentPortalModalProps> = ({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Type your Student ID (e.g. XXX1234), last 4 digits, or Name..."
+            placeholder="Type your Student ID (e.g. XXX1234), last 4 digits, or Initials..."
             className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-paper-2 border border-line text-sm text-ink placeholder-muted focus:outline-none focus:border-ink font-sans"
             autoFocus
           />
@@ -148,7 +154,7 @@ export const StudentPortalModal: React.FC<StudentPortalModalProps> = ({
 
             <div className="space-y-3">
               <h4 className="text-xs font-bold font-mono uppercase tracking-wider text-ink">
-                Your 5 Course Allocations (LE1–LE4 & Final AI Game):
+                Your Published Outcomes (NotebookLM & AI Game):
               </h4>
 
               {studentAssignments.map((a) => {
