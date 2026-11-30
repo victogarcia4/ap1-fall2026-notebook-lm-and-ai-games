@@ -2,9 +2,9 @@ import { Assignment, ExamCategory, Student, AIGameData } from '../types';
 import { INITIAL_STUDENTS } from './students';
 import { ALL_EXAM_SLOS } from './examSlos';
 
-export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v88';
-export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v88';
-export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v88';
+export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v91';
+export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v91';
+export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v91';
 
 export function generateInitialAssignments(): Assignment[] {
   const assignments: Assignment[] = [];
@@ -700,7 +700,11 @@ export function generateInitialAssignments(): Assignment[] {
           notebookNotes = 'Identify the 12 pairs of cranial nerves by Roman numeral and name, classifying their functional fiber types (sensory, motor, mixed) and major actions.';
         }
       } else if (student.id === 'XXX1836') { // Zainab S. (Section 1201)
-        if (exam === 'LE2') {
+        if (exam === 'LE1') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/2d6c53ea-ef1b-473c-bcaf-e517688c7f27';
+          notebookNotes = 'Define resting membrane potential (RMP) and explain how the Na+/K+ ATPase pump maintains it.';
+        } else if (exam === 'LE2') {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/576a97c0-a9ac-4da1-b0a3-5f4e75ad50d9';
           notebookNotes = 'Describe the cellular processes of growth and keratinization in the epidermis.';
@@ -808,6 +812,10 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/9e28669d-881f-4fdc-97af-596a5296adab';
           notebookNotes = 'Describe the major functions of muscle tissue (producing body movements, stabilizing posture, storing and moving substances, thermogenesis).';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/d4ae1eea-61a7-4336-b84c-e3d633d5a87b';
+          notebookNotes = 'Describe the structural and functional components of a somatic reflex arc and differentiate monosynaptic and polysynaptic reflexes.';
         }
       } else if (student.id === 'XXX4589') { // Christopher Kareen B. (Section 1101)
         if (exam === 'LE1') {
@@ -824,6 +832,10 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/80f736e0-0a18-4f0e-9ec6-8caa75502b1f';
           notebookNotes = 'Describe the microscopic components within a skeletal muscle fiber (sarcolemma, T-tubules, sarcoplasmic reticulum, terminal cisternae, triads).';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/fb2f2224-c5c5-4a89-b521-3a9527d843c4';
+          notebookNotes = 'Distinguish between the sympathetic and parasympathetic divisions of the autonomic nervous system in structural origin, pathway lengths, and bodily functions.';
         }
       } else if (student.id === 'XXX5287') { // Samantha Nevaeh R. (Section 1101)
         if (exam === 'LE1') {
