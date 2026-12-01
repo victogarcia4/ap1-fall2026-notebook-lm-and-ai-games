@@ -85,7 +85,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
           </div>
 
           {error && (
-            <div className="flex items-center space-x-2 text-red text-xs bg-red/10 p-2.5 rounded-xl border border-red/30 font-medium">
+            <div className="flex items-center space-x-2 text-red text-xs bg-paper p-2.5 rounded-xl border border-red font-medium">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>

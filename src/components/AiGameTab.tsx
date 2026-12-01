@@ -295,7 +295,7 @@ export const AiGameTab: React.FC<AiGameTabProps> = ({
                     if (isCorrect) {
                       buttonStyle = 'bg-emerald-500/20 border-emerald-600 text-emerald-950 font-bold ring-2 ring-emerald-600';
                     } else if (isSelected && !isCorrect) {
-                      buttonStyle = 'bg-red/20 border-red text-red font-bold ring-2 ring-red';
+                      buttonStyle = 'bg-paper border-red text-red font-bold ring-2 ring-red';
                     }
                   }
 
