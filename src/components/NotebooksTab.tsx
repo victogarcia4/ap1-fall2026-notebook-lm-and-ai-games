@@ -343,7 +343,7 @@ export const NotebooksTab: React.FC<NotebooksTabProps> = ({
                     <span
                       className={`px-1.5 py-0.5 rounded border flex items-center gap-1 ${
                         assignment.deliverables?.video || assignment.notebookUrl
-                          ? 'bg-red/10 border-red/30 text-red font-bold'
+                          ? 'bg-paper border-red text-red font-bold'
                           : 'bg-paper-2 border-line text-muted'
                       }`}
                       title="Video (Shorts)"

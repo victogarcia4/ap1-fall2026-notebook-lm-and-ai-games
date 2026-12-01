@@ -276,7 +276,6 @@ export default function App() {
         )}
       </main>
 
-      {/* Site Footer with Author Credits and Photo */}
       <footer className="max-w-7xl w-[calc(100%-2rem)] mx-auto mb-6 p-4 sm:p-6 bg-night text-paper rounded-2xl border border-white/10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-5">
         <div className="flex items-center space-x-3.5">
           <DrGarciaAvatar size="lg" />
