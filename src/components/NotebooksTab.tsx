@@ -22,9 +22,7 @@ import {
   Video,
   Presentation,
   Image as ImageIcon,
-  Layers,
-  Eye,
-  EyeOff
+  Layers
 } from 'lucide-react';
 import { Assignment, ExamCategory, Student } from '../types';
 import { getExamFullName, getSloChapter } from '../data/examSlos';
@@ -54,22 +52,11 @@ export const NotebooksTab: React.FC<NotebooksTabProps> = ({
   const [gradingAssignment, setGradingAssignment] = useState<Assignment | null>(null);
   const [gradeScore, setGradeScore] = useState('');
   const [gradeFeedback, setGradeFeedback] = useState('');
-  const [showPendingSlos, setShowPendingSlos] = useState<boolean>(false);
 
-  // Only show SLOs that have an uploaded NotebookLM outcome or AI Game (unless Owner toggles pending view)
-  const visibleAssignments = useMemo(() => {
-    if (isOwner && showPendingSlos) return assignments;
-    return assignments.filter((a) => Boolean(a.notebookUrl?.trim() || a.gameUrl?.trim()));
-  }, [assignments, isOwner, showPendingSlos]);
-
-  const hiddenPendingCount = useMemo(() => {
-    return assignments.filter((a) => !a.notebookUrl?.trim() && !a.gameUrl?.trim()).length;
-  }, [assignments]);
-
-  // Subtab assignments
+  // Subtab assignments (all SLOs, submitted or not)
   const examAssignments = useMemo(() => {
-    return visibleAssignments.filter((a) => a.exam === subTab);
-  }, [visibleAssignments, subTab]);
+    return assignments.filter((a) => a.exam === subTab);
+  }, [assignments, subTab]);
 
   const filteredExamAssignments = useMemo(() => {
     if (!searchFilter.trim()) return examAssignments;
@@ -135,24 +122,14 @@ export const NotebooksTab: React.FC<NotebooksTabProps> = ({
               <BookOpen className="w-3.5 h-3.5" />
               <span>{tab}</span>
               <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-paper-3 text-ink font-mono">
-                {visibleAssignments.filter((a) => a.exam === tab).length}
+                {assignments.filter((a) => a.exam === tab).length}
               </span>
             </button>
           ))}
         </div>
 
-        {/* Owner Toggle & NotebookLM Launcher Link */}
+        {/* NotebookLM Launcher Link */}
         <div className="flex items-center gap-2 flex-wrap">
-          {isOwner && (
-            <button
-              id="btn-toggle-pending-notebooks"
-              onClick={() => setShowPendingSlos((prev) => !prev)}
-              className="btn-secondary py-2 px-3 text-xs font-bold flex items-center gap-1.5"
-            >
-              {showPendingSlos ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-              <span>{showPendingSlos ? 'Hide Pending' : `Show Pending (${hiddenPendingCount})`}</span>
-            </button>
-          )}
           <a
             href="https://notebooklm.google.com/"
             target="_blank"
@@ -190,7 +167,7 @@ export const NotebooksTab: React.FC<NotebooksTabProps> = ({
           {/* Subtab Progress Metrics */}
           <div className="grid grid-cols-3 gap-2 min-w-[260px]">
             <div className="paper-card-2 p-2.5 text-center">
-              <span className="text-[10px] text-muted font-mono uppercase font-bold">Published</span>
+              <span className="text-[10px] text-muted font-mono uppercase font-bold">Total</span>
               <p className="text-lg font-display font-extrabold text-ink">{totalCount}</p>
             </div>
             <div className="paper-card-2 p-2.5 text-center">

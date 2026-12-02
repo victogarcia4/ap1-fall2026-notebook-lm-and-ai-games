@@ -46,12 +46,8 @@ export const StudentPortalModal: React.FC<StudentPortalModalProps> = ({
     setSelectedStudent(student);
   };
 
-  const uploadedAssignments = assignments.filter(
-    (a) => Boolean(a.notebookUrl?.trim() || a.gameUrl?.trim())
-  );
-
   const studentAssignments = selectedStudent
-    ? uploadedAssignments.filter((a) => a.studentId === selectedStudent.id)
+    ? assignments.filter((a) => a.studentId === selectedStudent.id)
     : [];
 
   const handleCopy = (assignment: Assignment) => {
@@ -63,12 +59,10 @@ export const StudentPortalModal: React.FC<StudentPortalModalProps> = ({
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  const studentsWithUploads = new Set(uploadedAssignments.map((a) => a.studentId));
   const filteredStudents = students.filter(
     (s) =>
-      studentsWithUploads.has(s.id) &&
-      (s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        s.id.toLowerCase().includes(searchQuery.toLowerCase()))
+      s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      s.id.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
@@ -90,7 +84,7 @@ export const StudentPortalModal: React.FC<StudentPortalModalProps> = ({
           </div>
           <div>
             <h2 className="text-lg font-display font-bold text-ink">Student Personal SLO Dashboard</h2>
-            <p className="text-xs text-muted font-mono">Search by your masked ID (XXX1234), last 4 digits, or Initials to view uploaded outcomes</p>
+            <p className="text-xs text-muted font-mono">Search by your ID or Initials to view all 5 assigned outcomes</p>
           </div>
         </div>
 
@@ -154,7 +148,7 @@ export const StudentPortalModal: React.FC<StudentPortalModalProps> = ({
 
             <div className="space-y-3">
               <h4 className="text-xs font-bold font-mono uppercase tracking-wider text-ink">
-                Your Published Outcomes (NotebookLM & AI Game):
+                Your 5 Assigned Outcomes (NotebookLM & AI Game):
               </h4>
 
               {studentAssignments.map((a) => {

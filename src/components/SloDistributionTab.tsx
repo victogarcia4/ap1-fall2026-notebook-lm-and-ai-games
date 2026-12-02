@@ -19,9 +19,7 @@ import {
   Shield, 
   Layers, 
   ChevronDown, 
-  UserCheck,
-  Eye,
-  EyeOff
+  UserCheck
 } from 'lucide-react';
 import { Assignment, ExamCategory, Student, SLOItem } from '../types';
 import { ALL_EXAM_SLOS, getExamFullName, getSloChapter } from '../data/examSlos';
@@ -59,7 +57,6 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
   // State for "Identify SLO / Reverse Lookup" feature (from BIOL-1408 repo concept)
   const [identifyQuery, setIdentifyQuery] = useState<string>('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [showPendingSlos, setShowPendingSlos] = useState<boolean>(false);
 
   // Modal states for Owner actions
   const [editingAssignment, setEditingAssignment] = useState<Assignment | null>(null);
@@ -78,40 +75,29 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  // Hide SLOs without an uploaded NotebookLM outcome or AI Game until data is uploaded
-  const visibleAssignments = useMemo(() => {
-    if (isOwner && showPendingSlos) return assignments;
-    return assignments.filter((a) => Boolean(a.notebookUrl?.trim() || a.gameUrl?.trim()));
-  }, [assignments, isOwner, showPendingSlos]);
-
-  const hiddenPendingCount = useMemo(() => {
-    return assignments.filter((a) => !a.notebookUrl?.trim() && !a.gameUrl?.trim()).length;
-  }, [assignments]);
-
-  // Reverse SLO Identifier matches
+  // Reverse SLO Identifier matches (all assignments, submitted or not)
   const identifiedResults = useMemo(() => {
     if (!identifyQuery.trim()) return [];
     const q = identifyQuery.toLowerCase();
     
-    // Search within visible assignments only
-    return visibleAssignments.filter(
+    return assignments.filter(
       (a) =>
         a.sloText.toLowerCase().includes(q) ||
         a.hapsCode.toLowerCase().includes(q) ||
         a.hapsNominal.toLowerCase().includes(q)
     );
-  }, [identifyQuery, visibleAssignments]);
+  }, [identifyQuery, assignments]);
 
   // Main Filtered Assignments
   const filteredAssignments = useMemo(() => {
-    return visibleAssignments.filter((item) => {
+    return assignments.filter((item) => {
       // Exam filter
       if (selectedExam !== 'ALL' && item.exam !== selectedExam) return false;
       // Section filter
       if (selectedSection !== 'ALL' && item.studentSection !== selectedSection) return false;
       // Status filter
       if (selectedStatus !== 'ALL' && item.status !== selectedStatus) return false;
-      // Search query (Student Name, Student ID, SLO text, HAPS Code, Nominal)
+      // Search query (Student Name/Initials, Student ID, SLO text, HAPS Code, Nominal)
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const matchesStudent = item.studentName.toLowerCase().includes(q) || item.studentId.toLowerCase().includes(q);
@@ -120,15 +106,15 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
       }
       return true;
     });
-  }, [visibleAssignments, selectedExam, selectedSection, selectedStatus, searchQuery]);
+  }, [assignments, selectedExam, selectedSection, selectedStatus, searchQuery]);
 
   // Statistics
-  const totalCount = visibleAssignments.length;
+  const totalCount = assignments.length;
   const activeStudentCount = useMemo(
-    () => new Set(visibleAssignments.map((a) => a.studentId)).size,
-    [visibleAssignments]
+    () => new Set(assignments.map((a) => a.studentId)).size,
+    [assignments]
   );
-  const submittedCount = visibleAssignments.filter((a) => a.status === 'submitted' || a.status === 'reviewed').length;
+  const submittedCount = assignments.filter((a) => a.status === 'submitted' || a.status === 'reviewed').length;
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -155,7 +141,7 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
           {/* Quick Metrics */}
           <div className="grid grid-cols-3 gap-2.5 min-w-[280px]">
             <div className="paper-card-2 p-3 text-center">
-              <span className="text-[10px] text-muted font-mono uppercase font-bold tracking-wider">Published</span>
+              <span className="text-[10px] text-muted font-mono uppercase font-bold tracking-wider">Total SLOs</span>
               <p className="text-xl sm:text-2xl font-display font-extrabold text-ink mt-0.5">{totalCount}</p>
             </div>
             <div className="paper-card-2 p-3 text-center">
@@ -428,14 +414,6 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
             </div>
             
             <div className="flex flex-wrap items-center gap-2">
-              <button
-                id="btn-toggle-pending-slos"
-                onClick={() => setShowPendingSlos((prev) => !prev)}
-                className="btn-secondary py-1 px-3 text-xs flex items-center gap-1.5"
-              >
-                {showPendingSlos ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                <span>{showPendingSlos ? 'Hide Pending SLOs' : `Show Pending (${hiddenPendingCount})`}</span>
-              </button>
 
               <button
                 id="btn-add-allocation"
@@ -480,7 +458,7 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
         <div className="px-5 py-4 border-b border-line flex items-center justify-between bg-paper-2">
           <div>
             <h2 className="text-sm font-display font-bold text-ink">
-              Showing {filteredAssignments.length} of {visibleAssignments.length} {isOwner && showPendingSlos ? 'Total' : 'Published'} Allocations
+              Showing {filteredAssignments.length} of {assignments.length} Allocations
             </h2>
             <p className="text-xs text-muted">
               Select any student row to view submission status, generate study prompts, or submit notebook links.

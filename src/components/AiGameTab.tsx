@@ -16,7 +16,8 @@ import {
   Edit3, 
   ShieldCheck,
   Zap,
-  Flame
+  Flame,
+  Search
 } from 'lucide-react';
 import { AIGameData, Assignment, Student } from '../types';
 import { ALL_EXAM_SLOS, getSloChapter } from '../data/examSlos';
@@ -46,6 +47,9 @@ export const AiGameTab: React.FC<AiGameTabProps> = ({
   const [selectedSloIndex, setSelectedSloIndex] = useState<number>(0);
   const [selectedGameType, setSelectedGameType] = useState<string>('clinical-scenario');
   const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const [sloSearchQuery, setSloSearchQuery] = useState('');
+  const [sloStatusFilter, setSloStatusFilter] = useState<'ALL' | 'submitted' | 'pending'>('ALL');
+  const [copiedAssignmentId, setCopiedAssignmentId] = useState<string | null>(null);
 
   // Active Playable Game Simulator State
   const [activePlayGame, setActivePlayGame] = useState<AIGameData | null>(games[0] || null);
@@ -68,6 +72,29 @@ export const AiGameTab: React.FC<AiGameTabProps> = ({
     setCopiedPrompt(true);
     setTimeout(() => setCopiedPrompt(false), 2000);
   };
+
+  const handleCopyAssignmentPrompt = (assignment: Assignment) => {
+    const prompt = generateAIGamePrompt(assignment.sloText, assignment.hapsCode);
+    navigator.clipboard.writeText(prompt);
+    setCopiedAssignmentId(assignment.id);
+    setTimeout(() => setCopiedAssignmentId(null), 2000);
+  };
+
+  const filteredFinalAssignments = finalAssignments.filter((a) => {
+    const hasSubmission = Boolean(a.gameUrl?.trim() || a.status === 'submitted' || a.status === 'reviewed');
+    if (sloStatusFilter === 'submitted' && !hasSubmission) return false;
+    if (sloStatusFilter === 'pending' && hasSubmission) return false;
+    if (sloSearchQuery.trim()) {
+      const q = sloSearchQuery.toLowerCase();
+      return (
+        a.studentName.toLowerCase().includes(q) ||
+        a.studentId.toLowerCase().includes(q) ||
+        a.sloText.toLowerCase().includes(q) ||
+        a.hapsCode.toLowerCase().includes(q)
+      );
+    }
+    return true;
+  });
 
   // Game Simulator controls
   const handleStartGame = (game: AIGameData) => {
@@ -480,6 +507,127 @@ export const AiGameTab: React.FC<AiGameTabProps> = ({
               </div>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* SECTION 4: ALL FINAL EXAM AI GAME SLO ALLOCATIONS (SUBMITTED OR NOT) */}
+      <div className="paper-card p-6 shadow-sm space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base font-display font-bold text-ink">
+              All AI Game SLO Allocations ({filteredFinalAssignments.length} of {finalAssignments.length})
+            </h2>
+            <p className="text-xs text-muted">
+              Every student's assigned Final Exam AI Game SLO — both submitted games and pending assignments.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative">
+              <input
+                type="text"
+                value={sloSearchQuery}
+                onChange={(e) => setSloSearchQuery(e.target.value)}
+                placeholder="Search student, ID, or SLO..."
+                className="pl-8 pr-3 py-1.5 rounded-full bg-paper-2 border border-line text-xs text-ink placeholder-muted focus:outline-none focus:border-ink"
+              />
+              <Search className="w-3.5 h-3.5 text-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
+            </div>
+            <select
+              value={sloStatusFilter}
+              onChange={(e) => setSloStatusFilter(e.target.value as 'ALL' | 'submitted' | 'pending')}
+              className="px-3 py-1.5 rounded-full bg-paper-2 border border-line text-xs font-bold text-ink focus:outline-none focus:border-ink"
+            >
+              <option value="ALL">All ({finalAssignments.length})</option>
+              <option value="submitted">
+                Submitted ({finalAssignments.filter((a) => Boolean(a.gameUrl?.trim() || a.status === 'submitted' || a.status === 'reviewed')).length})
+              </option>
+              <option value="pending">
+                Not Submitted ({finalAssignments.filter((a) => !a.gameUrl?.trim() && a.status !== 'submitted' && a.status !== 'reviewed').length})
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr className="bg-paper-3 text-ink font-bold font-mono border-b border-line">
+                <th className="py-2.5 px-3">Student & ID</th>
+                <th className="py-2.5 px-2">Sec</th>
+                <th className="py-2.5 px-3">Assigned Game SLO</th>
+                <th className="py-2.5 px-2">HAPS</th>
+                <th className="py-2.5 px-2">Status</th>
+                <th className="py-2.5 px-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line text-ink">
+              {filteredFinalAssignments.map((item) => {
+                const isSubmitted = Boolean(item.gameUrl?.trim() || item.status === 'submitted' || item.status === 'reviewed');
+                return (
+                  <tr key={item.id} className="hover:bg-paper-2 transition">
+                    <td className="py-2.5 px-3">
+                      <div className="font-bold text-ink">{item.studentName}</div>
+                      <div className="text-[11px] text-muted font-mono">ID: {item.studentId}</div>
+                    </td>
+                    <td className="py-2.5 px-2">
+                      <span className="pill text-[11px] font-mono">{item.studentSection}</span>
+                    </td>
+                    <td className="py-2.5 px-3 max-w-md">
+                      <p className="font-medium text-ink line-clamp-2 leading-relaxed">{item.sloText}</p>
+                      {item.gameTitle && (
+                        <p className="text-[11px] text-amber-900 font-semibold mt-0.5">
+                          Game: {item.gameTitle}
+                        </p>
+                      )}
+                    </td>
+                    <td className="py-2.5 px-2">
+                      <span className="inline-block font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-night text-acid whitespace-nowrap">
+                        {item.hapsCode}
+                      </span>
+                    </td>
+                    <td className="py-2.5 px-2">
+                      <span className={`due-badge ${isSubmitted ? 'done' : 'future'}`}>
+                        {item.status}
+                      </span>
+                    </td>
+                    <td className="py-2.5 px-3 text-right">
+                      <div className="flex items-center justify-end gap-1.5 flex-wrap">
+                        {item.gameUrl && (
+                          <a
+                            href={item.gameUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 py-1 px-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-950 border border-amber-500/40 text-[11px] font-bold font-mono transition"
+                          >
+                            <Gamepad2 className="w-3 h-3" />
+                            <span>Play</span>
+                            <ExternalLink className="w-2.5 h-2.5 opacity-70" />
+                          </a>
+                        )}
+                        <button
+                          onClick={() => handleCopyAssignmentPrompt(item)}
+                          className="p-1.5 rounded-full bg-paper-2 hover:bg-paper-3 border border-line text-ink transition"
+                          title="Copy AI Game Prompt"
+                        >
+                          {copiedAssignmentId === item.id ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                        <button
+                          onClick={() => onOpenSubmissionModal(item)}
+                          className="btn-primary py-1 px-2.5 text-xs shadow-none"
+                        >
+                          {isSubmitted ? 'Details' : 'Submit'}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </div>
 
