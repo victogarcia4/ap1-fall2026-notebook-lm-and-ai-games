@@ -2,9 +2,9 @@ import { Assignment, ExamCategory, Student, AIGameData } from '../types';
 import { INITIAL_STUDENTS } from './students';
 import { ALL_EXAM_SLOS } from './examSlos';
 
-export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v94';
-export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v94';
-export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v94';
+export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v95';
+export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v95';
+export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v95';
 
 export function generateInitialAssignments(): Assignment[] {
   const assignments: Assignment[] = [];
@@ -890,6 +890,12 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/26de7b91-4fc6-45cc-b897-0d5964a5df3d';
           notebookNotes = 'Discuss the formation, circulation, and functions of cerebrospinal fluid (CSF) through the ventricular system and subarachnoid space.';
+        } else if (exam === 'Final') {
+          status = 'submitted';
+          gameUrl = 'https://aistudio.google.com/apps/9d9334cd-4b6c-4dc8-915c-9d4a7d4bacd0?showAssistant=true&showPreview=true&fullscreenApplet=true';
+          gameTitle = 'Lipid Matrix';
+          grade = '100 / 100 (Extra Credit)';
+          feedback = 'Outstanding Final Extra Credit AI Studio Game: "Lipid Matrix" — interactive lipid biochemistry game comparing triglycerides, phospholipids, and steroids in molecular structure and cellular roles.';
         }
       } else if (student.id === 'XXX2484') { // G. N. R. (Section 1101)
         if (exam === 'LE1') {
@@ -1999,6 +2005,57 @@ export function generateInitialAIGames(): AIGameData[] {
           ],
           correctIndex: 0,
           explanation: 'The thick muscular wall of the left ventricle produces high pressure to pump oxygenated blood through the aorta to all systemic body tissues.',
+        },
+      ],
+    },
+    {
+      id: 'game-sgh-5965',
+      studentId: 'XXX5965',
+      studentName: 'S. G. H.',
+      studentSection: '1101',
+      sloText: 'Compare and contrast lipids (triglycerides, phospholipids, steroids) in molecular structure and cellular roles.',
+      hapsCode: 'AP-19-C-04-04',
+      hapsNominal: 'Lipids: triglycerides, phospholipids & steroids',
+      gameTitle: 'Lipid Matrix',
+      gameType: 'clinical-scenario',
+      aiStudioUrl: 'https://aistudio.google.com/apps/9d9334cd-4b6c-4dc8-915c-9d4a7d4bacd0?showAssistant=true&showPreview=true&fullscreenApplet=true',
+      geminiPrompt: 'Lipid Matrix — Interactive A&P I biochemistry challenge comparing triglycerides, amphipathic phospholipids, and four-ring steroids across molecular architecture, membrane dynamics, energy storage, and endocrine signaling.',
+      status: 'submitted',
+      extraCreditScore: 100,
+      submittedAt: '2026-12-02',
+      questions: [
+        {
+          question: 'Which structural feature makes phospholipids uniquely suited to form the selectively permeable lipid bilayer of cellular plasma membranes?',
+          options: [
+            'They are amphipathic, possessing a hydrophilic phosphate head and two hydrophobic fatty acid tails',
+            'They consist of four interlocking hydrocarbon rings that stack into rigid sheets',
+            'They contain three nonpolar fatty acid chains attached to a glycerol backbone with no polar region',
+            'They are fully water-soluble polymers linked by peptide bonds',
+          ],
+          correctIndex: 0,
+          explanation: 'Phospholipids have a polar, hydrophilic phosphate-containing head that faces aqueous environments and two nonpolar, hydrophobic fatty acid tails that face inward to form the bilayer core.',
+        },
+        {
+          question: 'What is the primary molecular composition and physiological role of triglycerides (neutral fats) in the human body?',
+          options: [
+            'One glycerol molecule esterified to three fatty acids; long-term energy storage, insulation, and organ cushioning',
+            'A four-ring carbon skeleton derived from cholesterol; direct synthesis of steroid hormones and bile salts',
+            'A phosphate head with two fatty acids; forming intercellular tight junctions',
+            'Chains of amino acids folded into alpha helices; catalyzing metabolic reactions',
+          ],
+          correctIndex: 0,
+          explanation: 'Triglycerides are composed of glycerol linked to three fatty acid chains and serve as the body’s most concentrated form of stored metabolic energy, thermal insulation, and mechanical protection.',
+        },
+        {
+          question: 'Which lipid class is defined by four fused carbon rings and serves as the precursor for steroid hormones, vitamin D, and bile salts?',
+          options: [
+            'Steroids (such as cholesterol)',
+            'Triglycerides',
+            'Phospholipids',
+            'Eicosanoids',
+          ],
+          correctIndex: 0,
+          explanation: 'Steroids share a characteristic four-ring carbon skeleton; cholesterol stabilizes plasma membrane fluidity and is the biochemical precursor to cortisol, sex hormones, vitamin D, and bile salts.',
         },
       ],
     },
