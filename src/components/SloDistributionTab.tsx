@@ -111,7 +111,7 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
   // Statistics
   const totalCount = assignments.length;
   const activeStudentCount = useMemo(
-    () => new Set(assignments.map((a) => a.studentId)).size,
+    () => new Set(assignments.filter((a) => a.studentId !== 'OPEN').map((a) => a.studentId)).size,
     [assignments]
   );
   const submittedCount = assignments.filter((a) => a.status === 'submitted' || a.status === 'reviewed').length;
@@ -376,6 +376,7 @@ export const SloDistributionTab: React.FC<SloDistributionTabProps> = ({
               <option value="1201">Section 1201</option>
               <option value="1501">Section 1501</option>
               <option value="Instructor">Instructor (BIOL 2401 Dr. G.)</option>
+              <option value="Open">Open / Undeveloped SLOs</option>
             </select>
 
             {/* Status Selector */}

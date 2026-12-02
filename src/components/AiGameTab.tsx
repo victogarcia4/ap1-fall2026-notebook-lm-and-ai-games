@@ -42,8 +42,14 @@ export const AiGameTab: React.FC<AiGameTabProps> = ({
   onDeleteGame,
   onOpenSubmissionModal,
 }) => {
-  // State for AI Prompt Builder
-  const finalSlos = ALL_EXAM_SLOS.Final;
+  // State for AI Prompt Builder — include ALL course SLOs (Final + LE1–LE4)
+  const allCourseSlos = [
+    ...ALL_EXAM_SLOS.Final,
+    ...ALL_EXAM_SLOS.LE1,
+    ...ALL_EXAM_SLOS.LE2,
+    ...ALL_EXAM_SLOS.LE3,
+    ...ALL_EXAM_SLOS.LE4,
+  ];
   const [selectedSloIndex, setSelectedSloIndex] = useState<number>(0);
   const [selectedGameType, setSelectedGameType] = useState<string>('clinical-scenario');
   const [copiedPrompt, setCopiedPrompt] = useState(false);
@@ -64,7 +70,7 @@ export const AiGameTab: React.FC<AiGameTabProps> = ({
   const [extraCreditScore, setExtraCreditScore] = useState<number>(100);
   const [ownerFeedback, setOwnerFeedback] = useState<string>('');
 
-  const currentSlo = finalSlos[selectedSloIndex] || finalSlos[0];
+  const currentSlo = allCourseSlos[selectedSloIndex] || allCourseSlos[0];
   const generatedPrompt = generateAIGamePrompt(currentSlo.text, currentSlo.hapsCode);
 
   const handleCopyPrompt = () => {
@@ -196,7 +202,7 @@ export const AiGameTab: React.FC<AiGameTabProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-bold font-mono text-ink mb-1.5 uppercase tracking-wider">
-              Select Target Final Exam SLO (69 Available)
+              Select Target Course SLO ({allCourseSlos.length} Available)
             </label>
             <select
               id="select-game-slo"
@@ -204,9 +210,9 @@ export const AiGameTab: React.FC<AiGameTabProps> = ({
               onChange={(e) => setSelectedSloIndex(Number(e.target.value))}
               className="w-full px-3.5 py-2.5 rounded-xl bg-paper-2 border border-line text-xs text-ink font-mono focus:border-ink focus:outline-none"
             >
-              {finalSlos.map((s, idx) => (
+              {allCourseSlos.map((s, idx) => (
                 <option key={s.id} value={idx}>
-                  Final #{idx + 1}: [{s.chapter}] {s.text.slice(0, 55)}... ({s.hapsCode})
+                  {s.exam} #{s.index}: [{s.chapter}] {s.text.slice(0, 55)}... ({s.hapsCode})
                 </option>
               ))}
             </select>

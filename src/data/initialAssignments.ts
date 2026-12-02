@@ -2,9 +2,9 @@ import { Assignment, ExamCategory, Student, AIGameData } from '../types';
 import { INITIAL_STUDENTS } from './students';
 import { ALL_EXAM_SLOS } from './examSlos';
 
-export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v93';
-export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v93';
-export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v93';
+export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v94';
+export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v94';
+export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v94';
 
 export function generateInitialAssignments(): Assignment[] {
   const assignments: Assignment[] = [];
@@ -1109,6 +1109,35 @@ export function generateInitialAssignments(): Assignment[] {
         submittedAt: isSubmitted ? (student.id === 'XXX0060' || student.id === 'XXX5782' ? '2026-09-04' : '2026-08-20') : undefined,
         updatedAt: '2026-09-04',
       });
+    });
+  });
+
+  // Ensure every catalog SLO across LE1, LE2, LE3, LE4, and Final is included even if not yet developed/assigned
+  exams.forEach((exam) => {
+    const slos = ALL_EXAM_SLOS[exam] || [];
+    const coveredTexts = new Set(
+      assignments
+        .filter((a) => a.exam === exam)
+        .map((a) => a.sloText.trim().toLowerCase())
+    );
+
+    slos.forEach((slo) => {
+      if (!coveredTexts.has(slo.text.trim().toLowerCase())) {
+        assignments.push({
+          id: `${slo.id}-OPEN`,
+          studentId: 'OPEN',
+          studentName: 'Open SLO (Not Yet Developed)',
+          studentSection: 'Open',
+          exam,
+          sloId: slo.id,
+          sloText: slo.text,
+          hapsCode: slo.hapsCode,
+          hapsNominal: slo.hapsNominal,
+          chapter: slo.chapter,
+          status: 'assigned',
+          updatedAt: '2026-09-04',
+        });
+      }
     });
   });
 
