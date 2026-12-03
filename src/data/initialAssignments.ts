@@ -2,9 +2,9 @@ import { Assignment, ExamCategory, Student, AIGameData } from '../types';
 import { INITIAL_STUDENTS } from './students';
 import { ALL_EXAM_SLOS } from './examSlos';
 
-export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v95';
-export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v95';
-export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v95';
+export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v96';
+export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v96';
+export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v96';
 
 export function generateInitialAssignments(): Assignment[] {
   const assignments: Assignment[] = [];
@@ -640,6 +640,12 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/3d3b1e79-a669-443a-91d8-b7266f35b5c6';
           notebookNotes = 'Explain how chemical synaptic transmission occurs from presynaptic action potential to neurotransmitter release and postsynaptic response.';
+        } else if (exam === 'Final') {
+          status = 'submitted';
+          gameUrl = 'https://aistudio.google.com/apps/9322ad13-65a6-4d04-899f-ef97beca9f9f?showAssistant=true&showPreview=true&fullscreenApplet=true';
+          gameTitle = 'The Synapse Mission';
+          grade = '100 / 100 (Extra Credit)';
+          feedback = 'Outstanding Final Extra Credit AI Studio Game: "The Synapse Mission" — interactive neurophysiology game covering chemical synaptic transmission from presynaptic action potential to neurotransmitter release and postsynaptic response.';
         }
       } else if (student.id === 'XXX1930') { // A. N. G. (Section 1101)
         if (exam === 'LE1') {
@@ -2056,6 +2062,57 @@ export function generateInitialAIGames(): AIGameData[] {
           ],
           correctIndex: 0,
           explanation: 'Steroids share a characteristic four-ring carbon skeleton; cholesterol stabilizes plasma membrane fluidity and is the biochemical precursor to cortisol, sex hormones, vitamin D, and bile salts.',
+        },
+      ],
+    },
+    {
+      id: 'game-rf-0234',
+      studentId: 'XXX0234',
+      studentName: 'R. F.',
+      studentSection: '1101',
+      sloText: 'Explain how chemical synaptic transmission occurs from presynaptic action potential to neurotransmitter release and postsynaptic response.',
+      hapsCode: 'AP-19-H-08-04',
+      hapsNominal: 'Chemical synaptic transmission & postsynaptic response',
+      gameTitle: 'The Synapse Mission',
+      gameType: 'clinical-scenario',
+      aiStudioUrl: 'https://aistudio.google.com/apps/9322ad13-65a6-4d04-899f-ef97beca9f9f?showAssistant=true&showPreview=true&fullscreenApplet=true',
+      geminiPrompt: 'The Synapse Mission — Interactive neurophysiology mission guiding students through presynaptic action potential arrival, voltage-gated calcium influx, vesicular exocytosis, neurotransmitter binding, postsynaptic potentials (EPSPs/IPSPs), and synaptic clearance.',
+      status: 'submitted',
+      extraCreditScore: 100,
+      submittedAt: '2026-12-02',
+      questions: [
+        {
+          question: 'When a presynaptic action potential arrives at the synaptic end bulb, which ion influx directly triggers synaptic vesicles to fuse with the presynaptic membrane?',
+          options: [
+            'Calcium ions (Ca²⁺) entering through voltage-gated Ca²⁺ channels',
+            'Potassium ions (K⁺) exiting through leak channels',
+            'Chloride ions (Cl⁻) entering through ligand-gated channels',
+            'Magnesium ions (Mg²⁺) pumped by ATPase',
+          ],
+          correctIndex: 0,
+          explanation: 'Depolarization of the axon terminal opens voltage-gated Ca²⁺ channels; Ca²⁺ influx activates SNARE/synaptotagmin complexes to drive exocytosis of neurotransmitter into the synaptic cleft.',
+        },
+        {
+          question: 'How does an excitatory neurotransmitter produce an excitatory postsynaptic potential (EPSP) on the postsynaptic neuron?',
+          options: [
+            'By binding ligand-gated channels that allow net Na⁺ influx, depolarizing the postsynaptic membrane closer to threshold',
+            'By opening voltage-gated Ca²⁺ channels in the myelin sheath',
+            'By causing Cl⁻ influx or K⁺ efflux that hyperpolarizes the membrane away from threshold',
+            'By permanently blocking the Na⁺/K⁺ ATPase pump',
+          ],
+          correctIndex: 0,
+          explanation: 'Binding of an excitatory neurotransmitter opens chemically-gated cation channels, permitting net Na⁺ influx that locally depolarizes the postsynaptic membrane (EPSP).',
+        },
+        {
+          question: 'Which three physiological mechanisms terminate neurotransmitter signaling in the synaptic cleft so the synapse can reset?',
+          options: [
+            'Enzymatic degradation, presynaptic reuptake (or glial uptake), and diffusion away from the cleft',
+            'Myelination, saltatory conduction, and osmotic lysis',
+            'Mitosis, phagocytosis by erythrocytes, and active bone resorption',
+            'Refractory inactivation of the synaptic cleft fluid',
+          ],
+          correctIndex: 0,
+          explanation: 'Synaptic signals end rapidly as neurotransmitters are broken down by enzymes (e.g., acetylcholinesterase), transported back into presynaptic terminals or astrocytes, or diffuse away from postsynaptic receptors.',
         },
       ],
     },
