@@ -2,9 +2,9 @@ import { Assignment, ExamCategory, Student, AIGameData } from '../types';
 import { INITIAL_STUDENTS } from './students';
 import { ALL_EXAM_SLOS } from './examSlos';
 
-export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v96';
-export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v96';
-export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v96';
+export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v97';
+export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v97';
+export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v97';
 
 export function generateInitialAssignments(): Assignment[] {
   const assignments: Assignment[] = [];
@@ -452,8 +452,9 @@ export function generateInitialAssignments(): Assignment[] {
           notebookNotes = 'Describe the general functions (sensory, integrative, motor) and structural/functional divisions of the nervous system (CNS, PNS, SNS, ANS, ENS).';
         } else if (exam === 'Final') {
           status = 'submitted';
-          gameUrl = 'https://aistudio.google.com/apps/6e9334d9-760a-4662-8bf4-811dd7cad3dc?fullscreenApplet=true&showAssistant=true&showPreview=true';
-          gameTitle = 'Guide One Red Blood Cell Through Both Circuits of the Human Heart';
+          gameUrl = 'https://aistudio.google.com/apps/6e9334d9-760a-4662-8bf4-811dd7cad3dc?showAssistant=true&showPreview=true&fullscreenApplet=true';
+          gameTitle = 'Pulse Lab';
+          grade = '100 / 100 (Extra Credit)';
         }
       } else if (student.id === 'XXX9701') { // L. A. B. (Section 1501)
         if (exam === 'LE1') {
@@ -720,7 +721,7 @@ export function generateInitialAssignments(): Assignment[] {
           notebookNotes = 'Compare and contrast the structure, location, histology, and control of skeletal, cardiac, and smooth muscle tissue.';
         } else if (exam === 'LE4') {
           status = 'submitted';
-          notebookUrl = 'https://notebook.google.com/notebook/6b5dff54-4d47-4e84-9f2b-d2b9a589cbe8';
+          notebookUrl = 'https://notebook.google.com/notebook/2d6c53ea-ef1b-473c-bcaf-e517688c7f27';
           notebookNotes = 'Define resting membrane potential (RMP) and explain how the Na+/K+ ATPase pump maintains it.';
         } else if (exam === 'Final') {
           status = 'submitted';
@@ -922,6 +923,34 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/5dc16868-f801-4db9-bf8a-33d48a807d7f';
           notebookNotes = 'Describe the sequence of events involved in excitation-contraction coupling and the cross-bridge cycle of skeletal muscle contraction.';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/1711d306-bbd7-461a-9c96-4607b510ede9';
+          notebookNotes = 'Classify sensory receptors based on microscopic structure, location of stimuli, and type of stimulus detected (mechanoreceptors, thermoreceptors, photoreceptors, chemoreceptors, nociceptors).';
+        } else if (exam === 'Final') {
+          status = 'submitted';
+          gameUrl = 'https://aistudio.google.com/apps/2de37ee8-26e5-4724-8d68-32ec259e12f5?showAssistant=true&showPreview=true&fullscreenApplet=true';
+          gameTitle = 'Brio Bridge Lab';
+          grade = '100 / 100 (Extra Credit)';
+          feedback = 'Outstanding Final Extra Credit AI Studio Game: "Brio Bridge Lab" — interactive skeletal muscle cross-bridge cycling and excitation-contraction coupling laboratory.';
+        }
+      } else if (student.id === 'XXX6137') { // J. B. B. (Section 1201)
+        if (exam === 'LE1') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/188966cd-4a59-4723-aa94-dc8fc446a165';
+          notebookNotes = 'List and describe the location of major anatomical regions and abdominopelvic quadrants.';
+        } else if (exam === 'LE2') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/ef8ebdeb-f063-4325-9772-24cc358b736c';
+          notebookNotes = 'Describe how metabolic pathways and enzymes are regulated by allosteric mechanisms and feedback inhibition.';
+        } else if (exam === 'LE3') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/74d67d0b-f846-4dd0-a884-622c73592cd7';
+          notebookNotes = 'List and describe the cellular and extracellular matrix components of bone tissue (osteoprogenitor cells, osteoblasts, osteocytes, osteoclasts).';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/70e22a5f-3ee2-4733-a0de-f8496532487d';
+          notebookNotes = 'Classify neurons structurally (multipolar, bipolar, unipolar) and functionally (sensory/afferent, motor/efferent, interneurons/association).';
         }
       } else if (student.id === 'XXX6488') { // A. R. (Section 1501)
         if (exam === 'LE1') {
@@ -1971,13 +2000,13 @@ export function generateInitialAIGames(): AIGameData[] {
       sloText: 'Synthesize the fundamental homeostatic mechanisms that unify all organ systems in Human Anatomy & Physiology I.',
       hapsCode: 'AP-19-A-07-01',
       hapsNominal: 'Pulmonary & systemic cardiovascular circuits',
-      gameTitle: 'Guide One Red Blood Cell Through Both Circuits of the Human Heart',
+      gameTitle: 'Pulse Lab',
       gameType: 'clinical-scenario',
-      aiStudioUrl: 'https://aistudio.google.com/apps/6e9334d9-760a-4662-8bf4-811dd7cad3dc?fullscreenApplet=true&showAssistant=true&showPreview=true',
-      geminiPrompt: 'Guide One Red Blood Cell Through Both Circuits of the Human Heart — Interactive cardiovascular pathway simulator navigating a single erythrocyte through the pulmonary and systemic circuits, heart chambers, valves, and gas-exchange capillary beds.',
+      aiStudioUrl: 'https://aistudio.google.com/apps/6e9334d9-760a-4662-8bf4-811dd7cad3dc?showAssistant=true&showPreview=true&fullscreenApplet=true',
+      geminiPrompt: 'Pulse Lab — Interactive cardiovascular pathway simulator navigating a single red blood cell through the pulmonary and systemic circuits, heart chambers, valves, and gas-exchange capillary beds.',
       status: 'submitted',
       extraCreditScore: 100,
-      submittedAt: '2026-11-28',
+      submittedAt: '2026-12-03',
       questions: [
         {
           question: 'When a deoxygenated red blood cell leaves the right atrium en route to the right ventricle, which heart valve must it pass through?',
@@ -2113,6 +2142,57 @@ export function generateInitialAIGames(): AIGameData[] {
           ],
           correctIndex: 0,
           explanation: 'Synaptic signals end rapidly as neurotransmitters are broken down by enzymes (e.g., acetylcholinesterase), transported back into presynaptic terminals or astrocytes, or diffuse away from postsynaptic receptors.',
+        },
+      ],
+    },
+    {
+      id: 'game-mas-0125',
+      studentId: 'XXX0125',
+      studentName: 'M. A. S.',
+      studentSection: '1101',
+      sloText: 'Describe the sequence of events involved in excitation-contraction coupling and the cross-bridge cycle of skeletal muscle contraction.',
+      hapsCode: 'AP-19-G-04-02',
+      hapsNominal: 'Excitation-contraction coupling & cross-bridge cycle',
+      gameTitle: 'Brio Bridge Lab',
+      gameType: 'clinical-scenario',
+      aiStudioUrl: 'https://aistudio.google.com/apps/2de37ee8-26e5-4724-8d68-32ec259e12f5?showAssistant=true&showPreview=true&fullscreenApplet=true',
+      geminiPrompt: 'Brio Bridge Lab — Interactive skeletal muscle physiology simulator testing excitation-contraction coupling, T-tubule signaling, sarcoplasmic reticulum Ca²⁺ release, troponin-tropomyosin shifting, and ATP-driven myosin cross-bridge cycling.',
+      status: 'submitted',
+      extraCreditScore: 100,
+      submittedAt: '2026-12-03',
+      questions: [
+        {
+          question: 'During excitation-contraction coupling in a skeletal muscle fiber, what triggers the sarcoplasmic reticulum to release stored Ca²⁺ ions into the sarcoplasm?',
+          options: [
+            'Propagation of an action potential down the T-tubules activating voltage-sensitive DHP receptors coupled to ryanodine release channels',
+            'Direct diffusion of acetylcholine through the sarcolemma into the terminal cisternae',
+            'Hydrolysis of glycogen into lactic acid inside the mitochondria',
+            'Binding of myosin heads directly to Z-discs',
+          ],
+          correctIndex: 0,
+          explanation: 'Action potentials travel into the muscle fiber via transverse (T) tubules, triggering ryanodine Ca²⁺ release channels in the terminal cisternae of the sarcoplasmic reticulum to flood the sarcoplasm with Ca²⁺.',
+        },
+        {
+          question: 'In the cross-bridge cycle, what specific molecular event allows a myosin head to detach from actin after completing its power stroke?',
+          options: [
+            'Binding of a new ATP molecule to the myosin head',
+            'Release of inorganic phosphate (Pi) from myosin',
+            'Binding of Ca²⁺ ions to troponin C',
+            'Influx of Na⁺ ions across the motor end plate',
+          ],
+          correctIndex: 0,
+          explanation: 'Binding of a fresh ATP molecule weakens the affinity of myosin for actin, causing cross-bridge detachment; ATP hydrolysis then re-cocks the myosin head for the next cycle.',
+        },
+        {
+          question: 'How does the skeletal muscle fiber relax once motor neuron stimulation ceases?',
+          options: [
+            'Ca²⁺-ATPase (SERCA) pumps actively transport Ca²⁺ back into the sarcoplasmic reticulum, allowing tropomyosin to re-cover actin binding sites',
+            'Acetylcholine accumulates permanently in the synaptic cleft to block cross-bridges',
+            'Myosin filaments shorten until they pull free of the M-line',
+            'Troponin permanently degrades into free amino acids',
+          ],
+          correctIndex: 0,
+          explanation: 'When neural impulses stop, SERCA pumps actively sequester Ca²⁺ back into the sarcoplasmic reticulum, causing troponin to release Ca²⁺ and tropomyosin to slide back over actin’s myosin-binding sites.',
         },
       ],
     },
