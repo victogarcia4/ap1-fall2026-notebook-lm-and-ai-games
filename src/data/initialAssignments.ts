@@ -2,9 +2,9 @@ import { Assignment, ExamCategory, Student, AIGameData } from '../types';
 import { INITIAL_STUDENTS } from './students';
 import { ALL_EXAM_SLOS } from './examSlos';
 
-export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v97';
-export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v97';
-export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v97';
+export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v98';
+export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v98';
+export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v98';
 
 export function generateInitialAssignments(): Assignment[] {
   const assignments: Assignment[] = [];
@@ -861,6 +861,12 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/bcf80661-14a6-46bc-8ddb-36e9813d9b07';
           notebookNotes = 'Compare sympathetic and parasympathetic neurotransmitters (acetylcholine, norepinephrine) and their adrenergic and cholinergic receptor types on visceral effectors.';
+        } else if (exam === 'Final') {
+          status = 'submitted';
+          gameUrl = 'https://aistudio.google.com/apps/f8804247-3b38-4fd3-8155-3e41fd7b8685?fullscreenApplet=true&showAssistant=true&showPreview=true';
+          gameTitle = 'HomeoLab';
+          grade = '100 / 100 (Extra Credit)';
+          feedback = 'Outstanding Final Extra Credit AI Studio Game: "HomeoLab" — interactive physiology laboratory modeling A&P I homeostatic feedback loops, sensors, integrators, and effector regulation.';
         }
       } else if (student.id === 'XXX6428') { // A. K. O. (Section 1101)
         if (exam === 'LE1') {
@@ -2193,6 +2199,57 @@ export function generateInitialAIGames(): AIGameData[] {
           ],
           correctIndex: 0,
           explanation: 'When neural impulses stop, SERCA pumps actively sequester Ca²⁺ back into the sarcoplasmic reticulum, causing troponin to release Ca²⁺ and tropomyosin to slide back over actin’s myosin-binding sites.',
+        },
+      ],
+    },
+    {
+      id: 'game-snr-5287',
+      studentId: 'XXX5287',
+      studentName: 'S. N. R.',
+      studentSection: '1101',
+      sloText: 'Design and model an interactive Google AI Studio learning game architecture that tests student mastery of complex A&P I homeostatic loops.',
+      hapsCode: 'AP-19-C-07-01',
+      hapsNominal: 'Homeostatic feedback loops & physiological regulation',
+      gameTitle: 'HomeoLab',
+      gameType: 'clinical-scenario',
+      aiStudioUrl: 'https://aistudio.google.com/apps/f8804247-3b38-4fd3-8155-3e41fd7b8685?fullscreenApplet=true&showAssistant=true&showPreview=true',
+      geminiPrompt: 'HomeoLab — Interactive A&P I homeostatic laboratory challenging students to stabilize regulated physiological variables through negative and positive feedback loops, sensors, integrators, and autonomic/endocrine effectors.',
+      status: 'submitted',
+      extraCreditScore: 100,
+      submittedAt: '2026-12-04',
+      questions: [
+        {
+          question: 'In a physiological homeostatic control loop, which component compares incoming afferent information against the physiological set point and coordinates corrective commands?',
+          options: [
+            'Control center (integrating center)',
+            'Sensory receptor',
+            'Effector organ',
+            'Regulated variable',
+          ],
+          correctIndex: 0,
+          explanation: 'The control center (often the hypothalamus, brainstem, or an endocrine gland) evaluates afferent sensor signals relative to the set point and dispatches efferent commands to effectors.',
+        },
+        {
+          question: 'Why is negative feedback the predominant regulatory strategy for maintaining internal physiological homeostasis across human organ systems?',
+          options: [
+            'It opposes deviations from the set point to restore stability and keep variables within narrow physiological limits',
+            'It continuously amplifies any initial change until a dramatic physiological endpoint occurs',
+            'It eliminates the need for sensory receptors or efferent pathways',
+            'It prevents organ systems from communicating with each other',
+          ],
+          correctIndex: 0,
+          explanation: 'Negative feedback mechanisms generate effector responses that counteract the original stimulus, stabilizing body temperature, blood pressure, blood glucose, and plasma calcium.',
+        },
+        {
+          question: 'When core body temperature rises above normal during vigorous exercise, which coordinated autonomic effector responses restore thermal homeostasis?',
+          options: [
+            'Cutaneous vasodilation to increase surface heat loss and activation of eccrine sweat glands for evaporative cooling',
+            'Cutaneous vasoconstriction and involuntary skeletal muscle shivering',
+            'Increased thyroid hormone secretion to elevate basal metabolic heat production',
+            'Decreased cardiac output and peripheral piloerection',
+          ],
+          correctIndex: 0,
+          explanation: 'The hypothalamic heat-loss center triggers cutaneous vasodilation and eccrine sweating, allowing excess metabolic heat to dissipate from the body surface.',
         },
       ],
     },
