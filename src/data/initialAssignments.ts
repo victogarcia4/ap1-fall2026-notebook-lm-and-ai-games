@@ -2,9 +2,9 @@ import { Assignment, ExamCategory, Student, AIGameData } from '../types';
 import { INITIAL_STUDENTS } from './students';
 import { ALL_EXAM_SLOS } from './examSlos';
 
-export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v98';
-export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v98';
-export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v98';
+export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v99';
+export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v99';
+export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v99';
 
 export function generateInitialAssignments(): Assignment[] {
   const assignments: Assignment[] = [];
@@ -777,6 +777,12 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/ab5d2058-8764-46a1-bd9e-216286220819';
           notebookNotes = 'Describe the structure and functions of myelin, the neurilemma, and nodes of Ranvier.';
+        } else if (exam === 'Final') {
+          status = 'submitted';
+          gameUrl = 'https://homeolab-integumentary-homeostasis.ai.studio/';
+          gameTitle = 'HomeoLab: Integumentary Homeostasis';
+          grade = '100 / 100 (Extra Credit)';
+          feedback = 'Outstanding Final Extra Credit AI Studio Game: "HomeoLab: Integumentary Homeostasis" — interactive physiology challenge exploring how the integumentary system integrates with the nervous, circulatory, and skeletal systems to maintain systemic homeostasis.';
         }
       } else if (student.id === 'XXX7808') { // K. S. T. (Section 1101)
         if (exam === 'LE1') {
@@ -2250,6 +2256,57 @@ export function generateInitialAIGames(): AIGameData[] {
           ],
           correctIndex: 0,
           explanation: 'The hypothalamic heat-loss center triggers cutaneous vasodilation and eccrine sweating, allowing excess metabolic heat to dissipate from the body surface.',
+        },
+      ],
+    },
+    {
+      id: 'game-dmc-5519',
+      studentId: 'XXX5519',
+      studentName: 'D. M. C.',
+      studentSection: '1501',
+      sloText: 'Analyze how the integumentary system interacts with the nervous, circulatory, and skeletal systems to maintain systemic homeostasis (Chapter 6).',
+      hapsCode: 'AP-19-E-05-01',
+      hapsNominal: 'Integumentary homeostasis & cross-system integration',
+      gameTitle: 'HomeoLab: Integumentary Homeostasis',
+      gameType: 'clinical-scenario',
+      aiStudioUrl: 'https://homeolab-integumentary-homeostasis.ai.studio/',
+      geminiPrompt: 'HomeoLab: Integumentary Homeostasis — Interactive A&P I physiology lab investigating how the skin coordinates with dermal vasculature, autonomic nerves, cutaneous sensory receptors, and UV-driven vitamin D synthesis to support systemic homeostasis and skeletal health.',
+      status: 'submitted',
+      extraCreditScore: 100,
+      submittedAt: '2026-12-05',
+      questions: [
+        {
+          question: 'How does the integumentary system directly support the skeletal system in maintaining systemic calcium homeostasis?',
+          options: [
+            'Epidermal exposure to UV-B radiation initiates synthesis of vitamin D3 (cholecalciferol), which is activated into calcitriol to promote intestinal calcium absorption for bone mineralization',
+            'Sebaceous glands secrete hydroxyapatite crystals directly into the bloodstream',
+            'Keratinocytes convert collagen fibers into osteoclasts inside the hypodermis',
+            'Melanocytes store parathyroid hormone for release during hypocalcemia',
+          ],
+          correctIndex: 0,
+          explanation: 'UV-B light converts 7-dehydrocholesterol in the epidermis into cholecalciferol (vitamin D3), which the liver and kidneys convert to calcitriol so the small intestine can absorb dietary calcium for bone maintenance.',
+        },
+        {
+          question: 'During cold exposure, how do the nervous and circulatory systems coordinate through the dermis to conserve core body heat?',
+          options: [
+            'Sympathetic adrenergic output triggers vasoconstriction of dermal arterioles, shunting warm blood away from the skin surface toward deep organs',
+            'Parasympathetic fibers dilate superficial papillary capillaries to increase radiant heat loss',
+            'Eccrine sweat glands increase water secretion across the stratum corneum',
+            'Pacinian corpuscles directly generate metabolic heat via ATP hydrolysis',
+          ],
+          correctIndex: 0,
+          explanation: 'Hypothalamic sympathetic outflow constricts dermal blood vessels, minimizing convective and radiant heat loss from the integument to preserve core temperature.',
+        },
+        {
+          question: 'Which cutaneous sensory receptors in the dermis detect light touch and deep vibration/pressure respectively, relaying external stimuli to the nervous system?',
+          options: [
+            'Meissner (tactile) corpuscles for light touch and Pacinian (lamellar) corpuscles for deep pressure and high-frequency vibration',
+            'Osteocytes for light touch and chondrocytes for deep pressure',
+            'Apocrine glands for light touch and sebaceous glands for vibration',
+            'Erythrocytes for light touch and platelets for vibration',
+          ],
+          correctIndex: 0,
+          explanation: 'Meissner corpuscles in the dermal papillae sense fine light touch, whereas deeply situated Pacinian (lamellar) corpuscles detect deep pressure and vibration.',
         },
       ],
     },
