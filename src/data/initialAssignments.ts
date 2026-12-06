@@ -2,9 +2,9 @@ import { Assignment, ExamCategory, Student, AIGameData } from '../types';
 import { INITIAL_STUDENTS } from './students';
 import { ALL_EXAM_SLOS } from './examSlos';
 
-export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v100';
-export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v100';
-export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v100';
+export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v101';
+export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v101';
+export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v101';
 
 export function generateInitialAssignments(): Assignment[] {
   const assignments: Assignment[] = [];
@@ -70,6 +70,9 @@ export function generateInitialAssignments(): Assignment[] {
         } else if (exam === 'LE2') {
           notebookUrl = 'https://notebook.google.com/notebook/aea5499e-89f8-417d-83ac-af75d4895cda';
           notebookNotes = 'Compare and contrast anabolism and catabolism in cellular metabolism.';
+        } else if (exam === 'LE3') {
+          notebookUrl = 'https://notebook.google.com/notebook/15199c26-3d34-433b-9426-0ca172c1f433';
+          notebookNotes = 'Describe the major functions of the skeletal system (support, protection, movement assistance, mineral homeostasis, blood cell production, triglyceride storage).';
         } else if (exam === 'LE4') {
           notebookUrl = 'https://notebook.google.com/notebook/0418147b-1ccb-4b4b-8fe7-03fa6314be04';
           notebookNotes = 'Describe the general functions (sensory, integrative, motor) and structural/functional divisions of the nervous system (CNS, PNS, SNS, ANS, ENS).';
