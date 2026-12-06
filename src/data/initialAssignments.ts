@@ -2,9 +2,9 @@ import { Assignment, ExamCategory, Student, AIGameData } from '../types';
 import { INITIAL_STUDENTS } from './students';
 import { ALL_EXAM_SLOS } from './examSlos';
 
-export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v99';
-export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v99';
-export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v99';
+export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v100';
+export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v100';
+export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v100';
 
 export function generateInitialAssignments(): Assignment[] {
   const assignments: Assignment[] = [];
@@ -835,6 +835,18 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/42074515-7c4e-48f8-a232-d15a4e03740f';
           notebookNotes = 'List and describe the location of major anatomical regions and abdominopelvic quadrants.';
+        } else if (exam === 'LE2') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/9caad43c-b12d-4d86-a095-d6b3657fb9e6';
+          notebookNotes = 'Allosteric mechanisms and feedback inhibition in metabolic pathway regulation.';
+        } else if (exam === 'LE3') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/596f766e-34c6-4a98-863f-7adb67c71ef5';
+          notebookNotes = 'Cellular and extracellular matrix components of bone tissue (osteoprogenitor cells, osteoblasts, osteocytes, osteoclasts, matrix).';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/17c1fabc-07fb-47f5-a78b-333dec9d7ab0';
+          notebookNotes = 'Classify neurons structurally (multipolar, bipolar, unipolar) and functionally (sensory/afferent, motor/efferent, interneurons/association).';
         }
       } else if (student.id === 'XXX7615') { // J. R. (Section 1101)
         if (exam === 'LE1') {
