@@ -2,9 +2,9 @@ import { Assignment, ExamCategory, Student, AIGameData } from '../types';
 import { INITIAL_STUDENTS } from './students';
 import { ALL_EXAM_SLOS } from './examSlos';
 
-export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v101';
-export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v101';
-export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v101';
+export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v102';
+export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v102';
+export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v102';
 
 export function generateInitialAssignments(): Assignment[] {
   const assignments: Assignment[] = [];
@@ -349,6 +349,12 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/6cd56945-3a43-48ad-824d-aac39187c6be';
           notebookNotes = 'Distinguish between excitatory postsynaptic potentials (EPSPs) and inhibitory postsynaptic potentials (IPSPs), and explain temporal and spatial summation.';
+        } else if (exam === 'Final') {
+          status = 'submitted';
+          gameUrl = 'https://aistudio.google.com/apps/30b1416f-8af8-4004-b4c1-451ac30b23da?showAssistant=true&showPreview=true&fullscreenApplet=true';
+          gameTitle = 'AquaPhysio';
+          grade = '100 / 100 (Extra Credit)';
+          feedback = 'Outstanding Final Extra Credit AI Studio Game: "AquaPhysio" — interactive water physiology game covering solvency, thermal stability, chemical reactivity, and lubrication across human body systems.';
         }
       } else if (student.id === 'XXX3449') { // H. W. (Section 1201)
         if (exam === 'LE1') {
@@ -389,6 +395,12 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/5920ce93-5e30-4574-ba85-462f3774b9b1';
           notebookNotes = 'Explain the ionic basis and phases of an action potential (depolarization, repolarization, hyperpolarization, absolute and relative refractory periods).';
+        } else if (exam === 'Final') {
+          status = 'submitted';
+          gameUrl = 'https://aistudio.google.com/apps/46bccaf7-5161-423f-9aee-470ca1716af7?showAssistant=true&showPreview=true&fullscreenApplet=true';
+          gameTitle = 'PhysioHero: Action Potential Pathway Challenge';
+          grade = '100 / 100 (Extra Credit)';
+          feedback = 'Outstanding Final Extra Credit AI Studio Game: "PhysioHero: Action Potential Pathway Challenge" — interactive neurophysiology game tracing action potential generation, propagation, and synaptic transmission from sensory receptor to motor response.';
         }
       } else if (student.id === 'XXX4555') { // M. P. R. (Section 1201)
         if (exam === 'LE1') {
@@ -2322,6 +2334,108 @@ export function generateInitialAIGames(): AIGameData[] {
           ],
           correctIndex: 0,
           explanation: 'Meissner corpuscles in the dermal papillae sense fine light touch, whereas deeply situated Pacinian (lamellar) corpuscles detect deep pressure and vibration.',
+        },
+      ],
+    },
+    {
+      id: 'game-aag-4134',
+      studentId: 'XXX4134',
+      studentName: 'A. A. G.',
+      studentSection: '1501',
+      sloText: 'Trace the generation, propagation, and synaptic transmission of an action potential from sensory receptor to central processing and motor response (Chapters 10 & 11).',
+      hapsCode: 'AP-19-H-07-07',
+      hapsNominal: 'Action potential generation, propagation & neural pathways',
+      gameTitle: 'PhysioHero: Action Potential Pathway Challenge',
+      gameType: 'clinical-scenario',
+      aiStudioUrl: 'https://aistudio.google.com/apps/46bccaf7-5161-423f-9aee-470ca1716af7?showAssistant=true&showPreview=true&fullscreenApplet=true',
+      geminiPrompt: 'PhysioHero: Action Potential Pathway Challenge — Interactive A&P I neurophysiology mission tracing depolarization, repolarization, refractory periods, saltatory conduction, and synaptic transmission from sensory receptor to motor effector.',
+      status: 'submitted',
+      extraCreditScore: 100,
+      submittedAt: '2026-12-07',
+      questions: [
+        {
+          question: 'Where on a multipolar neuron do graded potentials summate to reach threshold (~ -55 mV) and trigger an all-or-none action potential?',
+          options: [
+            'The trigger zone (axon hillock and initial segment)',
+            'The tips of the distal dendrites',
+            'The myelin internodes',
+            'The Nissl bodies in the soma',
+          ],
+          correctIndex: 0,
+          explanation: 'The axon hillock and initial segment contain a high density of voltage-gated Na⁺ channels, making them the trigger zone where summated graded potentials initiate an action potential.',
+        },
+        {
+          question: 'Why does saltatory conduction propagate action potentials much faster along myelinated axons than continuous conduction along unmyelinated axons?',
+          options: [
+            'Myelin insulates internodes so current flows rapidly intracellularly and voltage-gated channels only regenerate the impulse at nodes of Ranvier',
+            'Myelin increases membrane leakiness to Na⁺ along the entire axon length',
+            'Saltatory conduction bypasses the need for voltage-gated Na⁺ channels completely',
+            'Unmyelinated axons conduct impulses backward toward the dendrites',
+          ],
+          correctIndex: 0,
+          explanation: 'Oligodendrocyte or Schwann cell myelin sheaths prevent ion leakage across internodes, causing action potentials to leap node-to-node (saltatory conduction) at high speed.',
+        },
+        {
+          question: 'Why can an action potential NOT be initiated during the absolute refractory period, even by a very strong stimulus?',
+          options: [
+            'Voltage-gated Na⁺ channels are either already open or locked in their inactivated state until the membrane repolarizes',
+            'All extracellular Na⁺ ions have been permanently depleted',
+            'Voltage-gated K⁺ channels are permanently sealed shut',
+            'The Na⁺/K⁺ ATPase pump reverses direction and pumps Na⁺ inward',
+          ],
+          correctIndex: 0,
+          explanation: 'During the absolute refractory period, inactivated voltage-gated Na⁺ channels cannot reopen until repolarization resets their inactivation gates, ensuring unidirectional propagation.',
+        },
+      ],
+    },
+    {
+      id: 'game-eq-6640',
+      studentId: 'XXX6640',
+      studentName: 'E. Q.',
+      studentSection: '1501',
+      sloText: 'Describe the physiologically important properties of water (solvency, thermal stability, reactivity, lubrication).',
+      hapsCode: 'AP-19-C-03-01',
+      hapsNominal: 'Physiological properties of water (solvency, thermal stability, reactivity, lubrication)',
+      gameTitle: 'AquaPhysio',
+      gameType: 'clinical-scenario',
+      aiStudioUrl: 'https://aistudio.google.com/apps/30b1416f-8af8-4004-b4c1-451ac30b23da?showAssistant=true&showPreview=true&fullscreenApplet=true',
+      geminiPrompt: 'AquaPhysio — Interactive A&P I physiology lab testing how water’s polarity, hydrogen bonding, universal solvency, high heat capacity, hydrolysis/dehydration reactivity, and serous/synovial lubrication sustain human homeostasis.',
+      status: 'submitted',
+      extraCreditScore: 100,
+      submittedAt: '2026-12-07',
+      questions: [
+        {
+          question: 'Which molecular property allows water to act as the body’s primary solvent for electrolytes, glucose, and amino acids in blood plasma?',
+          options: [
+            'Its polar covalent O–H bonds create partial positive and negative charges that form hydration shells around ions and polar solutes',
+            'Its nonpolar fatty acid chains dissolve hydrophobic triglycerides directly',
+            'Its rigid ionic lattice prevents solutes from dissociating',
+            'Its complete lack of hydrogen bonding between neighboring water molecules',
+          ],
+          correctIndex: 0,
+          explanation: 'Water’s bent polar structure allows it to surround charged ions and polar biomolecules with hydration spheres, keeping nutrients and electrolytes dissolved for transport and metabolism.',
+        },
+        {
+          question: 'How does water’s high heat capacity and high heat of vaporization protect human tissues during intense exercise or environmental heat stress?',
+          options: [
+            'Hydrogen bonds absorb substantial thermal energy before temperature rises sharply, and evaporating sweat carries large amounts of heat away from the skin',
+            'Water freezes inside dermal capillaries to cool the blood',
+            'Water instantly boils at 37 °C to vent metabolic heat',
+            'Water prevents all heat transfer between muscles and blood plasma',
+          ],
+          correctIndex: 0,
+          explanation: 'Extensive hydrogen bonding gives water high thermal stability and heat of vaporization, buffering core body temperature and enabling effective evaporative cooling via eccrine sweating.',
+        },
+        {
+          question: 'In biochemical reactivity, how does water participate in the enzymatic digestion of large dietary polymers (such as proteins or disaccharides) into absorbable monomers?',
+          options: [
+            'Hydrolysis reactions add a water molecule across a covalent bond to cleave the polymer into smaller subunits',
+            'Dehydration synthesis removes water to break polymers apart',
+            'Water acts purely as an inert bystander that never enters chemical reactions',
+            'Water converts covalent bonds into nuclear bonds',
+          ],
+          correctIndex: 0,
+          explanation: 'During hydrolysis, digestive enzymes use water as a reactant to break covalent bonds between monomers, whereas dehydration synthesis removes water to build macromolecules.',
         },
       ],
     },
