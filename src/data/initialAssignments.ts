@@ -2,9 +2,9 @@ import { Assignment, ExamCategory, Student, AIGameData } from '../types';
 import { INITIAL_STUDENTS } from './students';
 import { ALL_EXAM_SLOS } from './examSlos';
 
-export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v102';
-export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v102';
-export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v102';
+export const LOCAL_STORAGE_ASSIGNMENTS_KEY = 'ap1_notebooklm_assignments_v104';
+export const LOCAL_STORAGE_GAMES_KEY = 'ap1_aigame_submissions_v104';
+export const LOCAL_STORAGE_STUDENTS_KEY = 'ap1_students_list_v104';
 
 export function generateInitialAssignments(): Assignment[] {
   const assignments: Assignment[] = [];
@@ -774,6 +774,16 @@ export function generateInitialAssignments(): Assignment[] {
           status = 'submitted';
           notebookUrl = 'https://notebook.google.com/notebook/082bb3a3-838d-47e9-95e7-d98ddf33dd96';
           notebookNotes = 'Compare and contrast interstitial (lengthwise) and appositional (width) bone growth.';
+        } else if (exam === 'LE4') {
+          status = 'submitted';
+          notebookUrl = 'https://notebook.google.com/notebook/0b351291-4595-45c8-ba17-c4d9344f8302';
+          notebookNotes = 'Explain how the resting membrane potential (RMP) is established and maintained across neuronal membranes.';
+        } else if (exam === 'Final') {
+          status = 'submitted';
+          gameUrl = 'https://aistudio.google.com/apps/2b752bc4-dc58-4693-b4ae-3502f55c9bc5?showAssistant=true&showPreview=true&fullscreenApplet=true';
+          gameTitle = 'PhysioHero: Ancient Joints';
+          grade = '100 / 100 (Extra Credit)';
+          feedback = 'Outstanding Final Extra Credit AI Studio Game: "PhysioHero: Ancient Joints" — interactive Chapter 8 arthrology challenge exploring fibrous, cartilaginous, and synovial joint structure, mobility-stability tradeoffs, and joint pathology.';
         }
       } else if (student.id === 'XXX5519') { // D. M. C. (Section 1501)
         if (exam === 'LE1') {
@@ -2436,6 +2446,57 @@ export function generateInitialAIGames(): AIGameData[] {
           ],
           correctIndex: 0,
           explanation: 'During hydrolysis, digestive enzymes use water as a reactant to break covalent bonds between monomers, whereas dehydration synthesis removes water to build macromolecules.',
+        },
+      ],
+    },
+    {
+      id: 'game-dd-8925',
+      studentId: 'XXX8925',
+      studentName: 'D. D.',
+      studentSection: '1201',
+      sloText: 'Evaluate how the structural classification of joints directly dictates mobility, stability, and susceptibility to clinical pathology (Chapter 8).',
+      hapsCode: 'AP-19-F-08-01',
+      hapsNominal: 'Joint structural classification, mobility-stability tradeoff & pathology',
+      gameTitle: 'PhysioHero: Ancient Joints',
+      gameType: 'clinical-scenario',
+      aiStudioUrl: 'https://aistudio.google.com/apps/2b752bc4-dc58-4693-b4ae-3502f55c9bc5?showAssistant=true&showPreview=true&fullscreenApplet=true',
+      geminiPrompt: 'PhysioHero: Ancient Joints — Interactive Chapter 8 arthrology adventure evaluating fibrous, cartilaginous, and synovial joint structures, degrees of freedom, stability vs. mobility tradeoffs, and clinical joint disorders.',
+      status: 'submitted',
+      extraCreditScore: 100,
+      submittedAt: '2026-12-07',
+      questions: [
+        {
+          question: 'Which structural class of joints provides the highest mechanical stability and zero movement (synarthrosis), exemplified by cranial sutures?',
+          options: [
+            'Fibrous joints',
+            'Synovial ball-and-socket joints',
+            'Synovial hinge joints',
+            'Synovial condyloid joints',
+          ],
+          correctIndex: 0,
+          explanation: 'Fibrous joints bind bones tightly with dense regular connective tissue and lack a joint cavity, maximizing structural stability at the expense of mobility.',
+        },
+        {
+          question: 'Why is the glenohumeral (shoulder) joint far more prone to dislocation than the coxal (hip) joint, even though both are multiaxial ball-and-socket synovial joints?',
+          options: [
+            'The shoulder has a shallow glenoid cavity and looser joint capsule prioritizing wide range of motion over deep bony stability',
+            'The shoulder lacks hyaline articular cartilage and synovial fluid',
+            'The hip joint is a fibrous synarthrosis with no synovial cavity',
+            'The shoulder is stabilized exclusively by bone-to-bone sutures',
+          ],
+          correctIndex: 0,
+          explanation: 'The classic mobility-stability tradeoff means the shallow glenoid fossa and relaxed capsule of the shoulder permit exceptional freedom of movement but reduce bony containment compared to the deep acetabulum of the hip.',
+        },
+        {
+          question: 'Which cartilaginous joint type unites bones via a compressible pad of fibrocartilage to allow slight movement (amphiarthrosis), as seen in intervertebral discs and the pubic symphysis?',
+          options: [
+            'Symphysis',
+            'Synchondrosis',
+            'Gomphosis',
+            'Syndesmosis',
+          ],
+          correctIndex: 0,
+          explanation: 'Symphyses join bones with resilient fibrocartilage pads, balancing shock absorption and strength with slight amphiarthrotic flexibility.',
         },
       ],
     },
